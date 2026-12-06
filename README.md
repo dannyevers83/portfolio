@@ -1,16 +1,6 @@
-# Danny Evers — Data Engineering Portfolio
+# Danny Evers — Cybersecurity Portfolio
 
-A portfolio documenting my transition from BIM engineering to data engineering. I work as a BIM engineer at Klictet and build data projects with Python and SQL.
-
-## Projects
-
-**Bicycle Workshop SQL Report.** A SQLite project that ranks completed repairs and reports counts and costs by status using fictional workshop data.
-
-[View the illustration](public/bicycle-workshop.webp) · [View the source on GitHub](https://github.com/dannyevers83/bicycle-workshop-sql)
-
-**Oisterwijk Weather Analysis.** A Python learning project that retrieves daily high and low temperatures from Open-Meteo, converts the JSON response into a pandas DataFrame, and exports a CSV and a Matplotlib chart.
-
-[View the screenshot](public/oisterwijk-weather.png) · [View the source on GitHub](https://github.com/dannyevers83/oisterwijk-weather-analysis)
+A portfolio documenting my transition from BIM engineering to cybersecurity. I work as a BIM engineer at Klictet and learn cybersecurity through hands-on labs on [TryHackMe](https://tryhackme.com/).
 
 ## Website
 
@@ -19,15 +9,14 @@ A portfolio documenting my transition from BIM engineering to data engineering. 
 
 ## Features
 
-- About, Experience, and Projects sections
+- About and Experience sections
 - Responsive layouts for mobile, tablet, and desktop
 - Sticky section headings on smaller screens and a sticky introduction on desktop
 - Internal navigation with smooth scrolling
 - Active section indicators in the desktop navigation that follow scrolling, with `aria-current` for assistive technology
 - Links to GitHub and LinkedIn
-- Clickable GitHub star counts for the projects, loaded from the GitHub API and cached for 15 minutes per browser session
 - Custom favicon and a back-to-top button
-- Accessible names for icon links and alternative text for the weather chart
+- Accessible names for icon links
 - A keyboard skip link, visible link focus styles, and section headings available to screen readers on desktop
 - Semibold links in paragraphs, visible keyboard focus outlines, readable date text, and larger social/back-to-top link targets
 - Canonical URL, social sharing metadata, and structured public profile information
@@ -38,7 +27,7 @@ A portfolio documenting my transition from BIM engineering to data engineering. 
 
 - **HTML5** — page structure and content
 - **CSS3** — styling, custom properties, and hover effects
-- **JavaScript** — update the current section indicator and fetch GitHub star counts
+- **JavaScript** — update the current section indicator
 - **Flexbox and CSS Grid** — layout and alignment
 - **Media queries** — responsive styling at 640px and 1024px
 - **Google Fonts** — Inter typography
@@ -53,9 +42,9 @@ See [audit-report.txt](audit-report.txt) for the accessibility review of an earl
 
 ## Search Engine Discovery
 
-The canonical address is `https://dannyevers.xyz/`. The page includes a descriptive title, meta description, Open Graph sharing information, and JSON-LD describing the same public profile shown on the page. The sharing image uses the weather chart.
+The canonical address is `https://dannyevers.xyz/`. The page includes a descriptive title, meta description, Open Graph sharing information, and JSON-LD describing the same public profile shown on the page.
 
-`robots.txt` allows crawling and points to `sitemap.xml`, which lists the homepage. The About, Experience, and Projects sections are anchors within that page, so they do not need separate sitemap entries. Submit `https://dannyevers.xyz/sitemap.xml` in Google Search Console after deployment, then inspect the homepage and request indexing. These settings help search engines discover and understand the site; they do not guarantee indexing, rankings, or a rich result.
+`robots.txt` allows crawling and points to `sitemap.xml`, which lists the homepage. The About and Experience sections are anchors within that page, so they do not need separate sitemap entries. Submit `https://dannyevers.xyz/sitemap.xml` in Google Search Console after deployment, then inspect the homepage and request indexing. These settings help search engines discover and understand the site; they do not guarantee indexing, rankings, or a rich result.
 
 ## Run Locally
 
@@ -75,16 +64,14 @@ Serve the project folder as the website root so the `/public/` paths work correc
 ├── robots.txt
 ├── sitemap.xml
 ├── public/
-│   ├── bicycle-workshop.webp
-│   ├── favicon-32x32.png
-│   └── oisterwijk-weather.png
+│   └── favicon-32x32.png
 ├── .gitignore
 └── README.md
 ```
 
 ## Author
 
-[Danny Evers](https://github.com/dannyevers83) — BIM engineer and aspiring data engineer
+[Danny Evers](https://github.com/dannyevers83) — BIM engineer moving into cybersecurity
 
 ## Acknowledgments
 

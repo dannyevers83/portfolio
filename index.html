@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Danny Evers is a BIM engineer moving into data engineering. Explore his Python weather data project and his SQLite report for a bicycle workshop."
+      content="Danny Evers is a BIM engineer learning cybersecurity through hands-on labs on TryHackMe."
     />
-    <title>Danny Evers | Data Engineering Portfolio</title>
+    <title>Danny Evers | Cybersecurity Portfolio</title>
     <link rel="canonical" href="https://dannyevers.xyz/" />
 
     <!-- Link previews -->
@@ -16,25 +16,14 @@
     <meta property="og:site_name" content="Danny Evers" />
     <meta
       property="og:title"
-      content="Danny Evers | Data Engineering Portfolio"
+      content="Danny Evers | Cybersecurity Portfolio"
     />
     <meta
       property="og:description"
-      content="Danny Evers is a BIM engineer moving into data engineering. Explore his Python weather data project and his SQLite report for a bicycle workshop."
+      content="Danny Evers is a BIM engineer learning cybersecurity through hands-on labs on TryHackMe."
     />
     <meta property="og:url" content="https://dannyevers.xyz/" />
-    <meta
-      property="og:image"
-      content="https://dannyevers.xyz/public/oisterwijk-weather.png"
-    />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="760" />
-    <meta
-      property="og:image:alt"
-      content="Screenshot of daily high, low, and midpoint temperatures in Oisterwijk"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
 
     <!-- Public profile information for search engines -->
     <script type="application/ld+json">
@@ -42,14 +31,14 @@
         "@context": "https://schema.org",
         "@type": "ProfilePage",
         "url": "https://dannyevers.xyz/",
-        "name": "Danny Evers | Data Engineering Portfolio",
+        "name": "Danny Evers | Cybersecurity Portfolio",
         "mainEntity": {
           "@type": "Person",
           "@id": "https://dannyevers.xyz/#person",
           "name": "Danny Evers",
           "url": "https://dannyevers.xyz/",
           "jobTitle": "BIM Engineer",
-          "description": "BIM engineer moving into data engineering through Python data workflows and SQL reporting projects.",
+          "description": "BIM engineer learning cybersecurity through hands-on labs on TryHackMe.",
           "worksFor": {
             "@type": "Organization",
             "name": "Klictet",
@@ -88,10 +77,10 @@
       <a href="/">
         <h1>Danny Evers</h1>
       </a>
-      <p class="header-role">Aspiring Data Engineer</p>
+      <p class="header-role">Aspiring Cybersecurity Specialist</p>
       <p>
-        I’m a BIM engineer moving into data engineering. I build Python scripts
-        that collect, transform, and export data.
+        I’m a BIM engineer moving into cybersecurity. I learn by doing
+        hands-on labs on TryHackMe.
       </p>
 
       <nav aria-label="On this page">
@@ -100,9 +89,6 @@
         </a>
         <a class="anchor-text" href="#experience">
           <p>Experience</p>
-        </a>
-        <a class="anchor-text" href="#projects">
-          <p>Projects</p>
         </a>
       </nav>
 
@@ -134,15 +120,14 @@
         <div class="about-contents">
           <p>
             Hi, I’m Danny. As a BIM engineer, I work with building models,
-            technical calculations, and project data. That work taught me how
-            important accurate and consistent data is for a project team.
+            technical calculations, and project data. That work taught me to
+            be precise and to think through how complex systems fit together.
           </p>
 
           <p>
-            Through hands-on <a class="anchor-text" href="#projects">projects</a>,
-            I’m learning to bring data in from APIs and files, transform it with
-            Python and pandas, and export results in formats such as CSV, JSON,
-            and Excel.
+            I’m now moving into cybersecurity. On TryHackMe I work through
+            hands-on, browser-based labs to learn how systems are attacked and
+            how to defend them.
           </p>
 
           <p>
@@ -158,11 +143,15 @@
         </div>
         <div class="experience-contents">
           <div class="experience-card">
-            <p class="tenure">November 2026 - Present</p>
+            <p class="tenure">December 2026 - Present</p>
             <div class="card-column">
-              <a class="anchor-text card-header" href="#weather-analysis">
+              <a
+                class="anchor-text card-header"
+                href="https://tryhackme.com/"
+                target="_blank"
+              >
                 <h3>
-                  Data Engineering ⋅ Independent Study
+                  Cybersecurity ⋅ TryHackMe
                   <i
                     class="fa-solid fa-arrow-right-long anchor-icon"
                     aria-hidden="true"
@@ -170,15 +159,14 @@
                 </h3>
               </a>
               <p>
-                Building small Python data workflows. I transform API responses
-                into tables and practise adding calculated fields to sales data
-                before exporting it.
+                Learning cybersecurity fundamentals through hands-on,
+                browser-based labs on TryHackMe. I’m building a foundation in
+                how systems are attacked and defended.
               </p>
               <div class="tag-container">
-                <div class="tag">Python</div>
-                <div class="tag">pandas</div>
-                <div class="tag">Matplotlib</div>
-                <div class="tag">REST API</div>
+                <div class="tag">Cybersecurity</div>
+                <div class="tag">TryHackMe</div>
+                <div class="tag">Hands-on labs</div>
               </div>
             </div>
           </div>
@@ -214,104 +202,6 @@
         </div>
       </section>
 
-      <section id="projects">
-        <div class="sticky-header">
-          <h2 class="light-text">Projects</h2>
-        </div>
-        <div class="projects-contents">
-          <article class="project-card" id="bicycle-workshop-sql">
-            <div class="project-image-container">
-              <img
-                src="/public/bicycle-workshop.webp"
-                alt="Green city bicycle on a repair stand in a bicycle workshop"
-                width="960"
-                height="540"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="card-column">
-              <div class="card-header">
-                <h3>Bicycle Workshop SQL Report</h3>
-              </div>
-              <p>
-                A SQLite project using eight fictional bicycle repairs. The SQL
-                report ranks completed repairs by cost and uses GROUP BY and
-                HAVING to summarise and filter totals by status.
-              </p>
-              <a
-                class="anchor-text"
-                href="https://github.com/dannyevers83/bicycle-workshop-sql"
-              >
-                View source on GitHub
-              </a>
-              <div class="project-stat light-text">
-                <a
-                  class="project-stars-link"
-                  href="https://github.com/dannyevers83/bicycle-workshop-sql/stargazers"
-                  data-github-repo="dannyevers83/bicycle-workshop-sql"
-                  aria-label="View GitHub stars for bicycle-workshop-sql"
-                >
-                  <i class="fa-solid fa-star" aria-hidden="true"></i>
-                  <span data-star-count>—</span>
-                </a>
-              </div>
-              <div class="tag-container">
-                <div class="tag">SQL</div>
-                <div class="tag">SQLite</div>
-              </div>
-            </div>
-          </article>
-          <article class="project-card" id="weather-analysis">
-            <div class="project-image-container">
-              <img
-                src="/public/oisterwijk-weather.png"
-                alt="Chart of daily high, low, and midpoint temperatures in Oisterwijk from 20 to 26 November 2026"
-                width="1280"
-                height="760"
-                decoding="async"
-              />
-            </div>
-            <div class="card-column">
-              <div class="card-header">
-                <h3>Oisterwijk Weather Analysis</h3>
-              </div>
-              <p>
-                A Python learning project that fetches daily temperatures from
-                Open-Meteo, puts them into a pandas DataFrame, and exports the
-                results to CSV. A Matplotlib chart makes it easy to compare the
-                daily highs and lows over time.
-              </p>
-              <a class="anchor-text" href="/public/oisterwijk-weather.png">
-                View full screenshot
-              </a>
-              <a
-                class="anchor-text"
-                href="https://github.com/dannyevers83/oisterwijk-weather-analysis"
-              >
-                View source on GitHub
-              </a>
-              <div class="project-stat light-text">
-                <a
-                  class="project-stars-link"
-                  href="https://github.com/dannyevers83/oisterwijk-weather-analysis/stargazers"
-                  data-github-repo="dannyevers83/oisterwijk-weather-analysis"
-                  aria-label="View GitHub stars for oisterwijk-weather-analysis"
-                >
-                  <i class="fa-solid fa-star" aria-hidden="true"></i>
-                  <span data-star-count>—</span>
-                </a>
-              </div>
-              <div class="tag-container">
-                <div class="tag">Python</div>
-                <div class="tag">pandas</div>
-                <div class="tag">Matplotlib</div>
-                <div class="tag">Open-Meteo</div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
     </main>
 
     <footer>
