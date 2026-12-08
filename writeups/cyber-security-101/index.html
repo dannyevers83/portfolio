@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TryHackMe Cyber Security 101 Write-up | Danny Evers</title>
+    <meta
+      name="description"
+      content="A living write-up of TryHackMe's Cyber Security 101 learning path: offensive and defensive security, search skills, Linux fundamentals, Windows fundamentals and Active Directory."
+    />
+    <link rel="canonical" href="https://dannyevers.xyz/writeups/cyber-security-101/" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content="Danny Evers" />
+    <meta property="og:title" content="TryHackMe Cyber Security 101 Write-up | Danny Evers" />
+    <meta
+      property="og:description"
+      content="What I've learned so far in Cyber Security 101: search skills, Linux, Windows and Active Directory."
+    />
+    <meta property="og:url" content="https://dannyevers.xyz/writeups/cyber-security-101/" />
+    <meta property="og:image" content="https://dannyevers.xyz/public/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "TryHackMe Cyber Security 101 Write-up",
+        "url": "https://dannyevers.xyz/writeups/cyber-security-101/",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "@id": "https://dannyevers.xyz/#person",
+          "name": "Danny Evers",
+          "url": "https://dannyevers.xyz/"
+        }
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/public/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/public/favicon-192x192.png" />
+    <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/writeups/writeup.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Danny Evers</a>
+      <span aria-hidden="true">/</span>
+      <a href="/#write-ups">Write-ups</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Cyber Security 101</span>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <article>
+        <header>
+          <p class="eyebrow">TryHackMe learning path · Write-up</p>
+          <h1>Cyber Security 101</h1>
+          <dl class="meta">
+            <div>
+              <dt>Status</dt>
+              <dd>In progress · December 2026</dd>
+            </div>
+            <div>
+              <dt>Certification</dt>
+              <dd>Cyber Security 101 (SEC1), working towards it</dd>
+            </div>
+            <div>
+              <dt>Profile</dt>
+              <dd>
+                <a href="https://tryhackme.com/p/dannyevers83" target="_blank"
+                  >tryhackme.com/p/dannyevers83</a
+                >
+              </dd>
+            </div>
+          </dl>
+        </header>
+
+        <p>
+          Cyber Security 101 builds on Pre Security. It gives a broad
+          introduction to both offensive and defensive security, starting with
+          the operating systems you will meet everywhere: Linux and Windows.
+        </p>
+        <p>
+          This is a living write-up. It covers the modules I have worked through
+          so far and grows as I progress. It summarises concepts and contains no
+          room answers or flags.
+        </p>
+
+        <nav class="toc" aria-labelledby="toc-heading">
+          <h2 id="toc-heading">Contents</h2>
+          <ol>
+            <li><a href="#introduction">Introduction to Cyber Security</a></li>
+            <li><a href="#linux-fundamentals">Linux Fundamentals</a></li>
+            <li><a href="#windows-and-ad-fundamentals">Windows and AD Fundamentals</a></li>
+            <li><a href="#key-takeaways">Key takeaways so far</a></li>
+            <li><a href="#whats-next">What's next</a></li>
+          </ol>
+        </nav>
+
+        <section id="introduction">
+          <h2>1. Introduction to Cyber Security</h2>
+          <p class="rooms">
+            <strong>Rooms:</strong> Offensive Security Intro · Defensive Security
+            Intro · Search Skills
+          </p>
+          <ul>
+            <li>
+              <strong>Offensive security</strong> is about finding weaknesses the
+              way an attacker would. In the intro room, a directory
+              brute-forcing tool (<code>gobuster</code>) finds a hidden page on a
+              website that was never meant to be public.
+            </li>
+            <li>
+              <strong>Defensive security</strong> is about preventing, detecting
+              and responding to attacks. Key areas:
+              <ul>
+                <li>
+                  A <strong>Security Operations Centre (SOC)</strong> monitors
+                  systems and networks around the clock.
+                </li>
+                <li>
+                  <strong>Threat intelligence</strong> collects information about
+                  attackers and their methods.
+                </li>
+                <li>
+                  <strong>Digital Forensics and Incident Response (DFIR)</strong>
+                  investigates and contains incidents.
+                </li>
+                <li>
+                  <strong>Malware analysis</strong> works out what malicious
+                  software does.
+                </li>
+                <li>
+                  A <strong>SIEM</strong> gathers logs from many sources in one
+                  place and raises alerts.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Search skills</strong> are a core skill for any analyst:
+              <ul>
+                <li>
+                  Judge a source: who wrote it, is it current, can it be
+                  verified?
+                </li>
+                <li>
+                  Use <strong>search operators</strong> such as
+                  <code>"exact phrase"</code>, <code>site:</code>,
+                  <code>filetype:</code> and <code>-exclude</code>.
+                </li>
+                <li>
+                  Use specialised search engines: <strong>Shodan</strong> and
+                  <strong>Censys</strong> for internet-connected devices,
+                  <strong>VirusTotal</strong> for suspicious files and URLs,
+                  <strong>Have I Been Pwned</strong> for leaked accounts.
+                </li>
+                <li>
+                  Look up vulnerabilities by their <strong>CVE</strong> number,
+                  and find public exploits on <strong>Exploit-DB</strong>.
+                </li>
+                <li>
+                  Read the official documentation: Linux <code>man</code> pages
+                  and Microsoft's technical docs.
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
+        <section id="linux-fundamentals">
+          <h2>2. Linux Fundamentals</h2>
+          <p class="rooms">
+            <strong>Rooms:</strong> Linux Fundamentals Part 1 · Part 2 · Part 3
+          </p>
+          <p>
+            Most servers, and many security tools, run on Linux, so being
+            comfortable in the terminal is essential.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Topic</th><th scope="col">What I learned</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">First commands</th>
+                  <td>
+                    <code>echo</code>, <code>whoami</code>, <code>pwd</code>,
+                    <code>ls</code>, <code>cd</code> and <code>cat</code> to find
+                    your way around and read files.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Searching</th>
+                  <td>
+                    <code>find</code> locates files by name or type.
+                    <code>grep</code> searches for text inside files.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Shell operators</th>
+                  <td>
+                    <code>&amp;</code> runs a command in the background,
+                    <code>&amp;&amp;</code> runs the next command only if the
+                    first succeeds, <code>&gt;</code> writes output to a file and
+                    <code>&gt;&gt;</code> appends to it.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Remote access</th>
+                  <td>
+                    <code>ssh</code> logs in to a remote machine over an
+                    encrypted connection.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Working with files</th>
+                  <td>
+                    <code>touch</code>, <code>mkdir</code>, <code>cp</code>,
+                    <code>mv</code>, <code>rm</code> and <code>file</code>.
+                    Commands take <strong>flags</strong> (such as
+                    <code>-a</code>), and <code>man</code> explains them.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Permissions</th>
+                  <td>
+                    Each file has read, write and execute (<code>rwx</code>)
+                    rights for the owner, the group and everyone else.
+                    <code>su</code> switches to another user.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Important directories</th>
+                  <td>
+                    <code>/etc</code> holds configuration, <code>/var</code>
+                    holds changing data such as logs, <code>/root</code> is the
+                    root user's home and <code>/tmp</code> holds temporary files.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Editors and transfers</th>
+                  <td>
+                    <code>nano</code> and <code>vim</code> edit files.
+                    <code>wget</code> downloads files, <code>scp</code> copies
+                    them over SSH, and <code>python3 -m http.server</code> shares
+                    a folder over HTTP.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Processes</th>
+                  <td>
+                    <code>ps</code> and <code>top</code> show running processes,
+                    and <code>kill</code> stops them. <code>systemctl</code>
+                    manages services. <code>fg</code> and <code>bg</code> move
+                    jobs between the foreground and background.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Automation</th>
+                  <td>
+                    <code>cron</code> runs tasks on a schedule, set up with
+                    <code>crontab -e</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Packages and logs</th>
+                  <td>
+                    <code>apt</code> installs and updates software. Logs live in
+                    <code>/var/log</code>, for example web server and
+                    authentication logs.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="windows-and-ad-fundamentals">
+          <h2>3. Windows and AD Fundamentals</h2>
+          <p class="rooms">
+            <strong>Rooms:</strong> Windows Fundamentals 1 · 2 · 3 · Active
+            Directory Basics
+          </p>
+          <p>
+            Most company networks run on Windows, so this is where a lot of SOC
+            work happens. For me this was the hardest module so far.
+          </p>
+
+          <h3>Windows Fundamentals</h3>
+          <ul>
+            <li>
+              <strong>File system:</strong> Windows uses <strong>NTFS</strong>,
+              which supports permissions per file and folder, and
+              <strong>Alternate Data Streams (ADS)</strong>, which attackers can
+              abuse to hide data. Core system files live in
+              <code>C:\Windows\System32</code>.
+            </li>
+            <li>
+              <strong>Accounts:</strong> an <strong>Administrator</strong> can
+              change the system, a <strong>Standard user</strong> cannot.
+              <strong>User Account Control (UAC)</strong> asks for confirmation
+              before a program gets admin rights.
+            </li>
+            <li>
+              <strong>Built-in tools:</strong>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th scope="col">Tool</th><th scope="col">Purpose</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>msconfig</code></td><td>Startup options and a launcher for other tools</td></tr>
+                    <tr><td><code>compmgmt.msc</code></td><td>Computer Management: Task Scheduler, Event Viewer, services, disks, local users</td></tr>
+                    <tr><td><code>eventvwr</code></td><td><strong>Event Viewer</strong>: the logs of what happens on the system</td></tr>
+                    <tr><td><code>msinfo32</code></td><td>Hardware and software overview</td></tr>
+                    <tr><td><code>resmon</code></td><td>Live use of CPU, memory, disk and network</td></tr>
+                    <tr><td><code>regedit</code></td><td>The <strong>Registry</strong>: the central database of Windows settings</td></tr>
+                    <tr><td><code>cmd</code></td><td>Command line: <code>hostname</code>, <code>whoami</code>, <code>ipconfig</code>, <code>netstat</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li>
+              <strong>Security features:</strong>
+              <ul>
+                <li><strong>Windows Update</strong> installs security patches.</li>
+                <li>
+                  <strong>Windows Security</strong> brings together antivirus
+                  (Microsoft Defender), the firewall and SmartScreen.
+                </li>
+                <li>
+                  <strong>BitLocker</strong> encrypts the drive, ideally with a
+                  <strong>TPM</strong> chip.
+                </li>
+                <li>
+                  <strong>Volume Shadow Copy (VSS)</strong> keeps restore
+                  points. Ransomware often tries to delete them first.
+                </li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3>Active Directory Basics</h3>
+          <p>
+            Active Directory (AD) lets an organisation manage all its users and
+            computers from one central place instead of on every machine.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Concept</th><th scope="col">Summary</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Domain</th>
+                  <td>
+                    A group of users and computers managed together, such as
+                    <code>company.local</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Domain Controller (DC)</th>
+                  <td>The server that runs AD and checks who can log in.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Users and computers</th>
+                  <td>Accounts stored centrally in AD, not on a single machine.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Security groups</th>
+                  <td>
+                    Collections of users or computers. Rights go to a group
+                    instead of each person. <em>Domain Admins</em> is the most
+                    powerful group.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Organizational Units (OUs)</th>
+                  <td>Folders that organise objects, for example by department.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Group Policy (GPO)</th>
+                  <td>
+                    Rules applied to an OU, such as password length or blocking
+                    USB drives. They are shared through the
+                    <code>SYSVOL</code> folder, and
+                    <code>gpupdate /force</code> applies them right away.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Authentication</th>
+                  <td>
+                    <strong>Kerberos</strong> (the default, based on tickets) and
+                    the older <strong>NTLM</strong>.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Trees, forests and trusts</th>
+                  <td>
+                    Several domains linked together, and trusts let users in one
+                    domain access resources in another.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="key-takeaways">
+          <h2>Key takeaways so far</h2>
+          <ul>
+            <li>
+              <strong>Search is a skill.</strong> Knowing where and how to look
+              things up matters more than memorising everything.
+            </li>
+            <li>
+              <strong>Logs are where the evidence is.</strong>
+              <code>/var/log</code> on Linux and Event Viewer on Windows are what
+              a SOC analyst works with every day.
+            </li>
+            <li>
+              <strong>Permissions are the core of security</strong>, on both
+              operating systems and in AD. Least privilege keeps the damage small
+              when an account is compromised.
+            </li>
+            <li>
+              <strong>AD is a prime target.</strong> Whoever controls the Domain
+              Controller or the <em>Domain Admins</em> group controls the whole
+              network, which is why changes to them must be monitored.
+            </li>
+          </ul>
+        </section>
+
+        <section id="whats-next">
+          <h2>What's next</h2>
+          <p>
+            My route follows the TryHackMe roadmap towards the Security Analyst
+            career track:
+          </p>
+          <ol>
+            <li><s>Pre Security (SEC0)</s> ✅</li>
+            <li>
+              <strong>Cyber Security 101 (SEC1)</strong>: in progress, this
+              write-up grows with each module
+            </li>
+            <li><strong>SOC Level 1 (SAL1)</strong>: up next</li>
+          </ol>
+        </section>
+
+        <footer class="article-footer">
+          <p>
+            Also on
+            <a
+              href="https://github.com/dannyevers83/tryhackme-writeups/tree/main/cyber-security-101"
+              target="_blank"
+              >GitHub</a
+            >.
+          </p>
+          <p><a href="/#write-ups">← Back to all write-ups</a></p>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
