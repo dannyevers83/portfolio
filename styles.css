@@ -531,6 +531,34 @@ footer p {
   font-size: 1rem;
 }
 
+/* Contact */
+
+.contact-contents {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.contact-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 0.5rem;
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color 200ms;
+}
+
+.contact-button:hover,
+.contact-button:focus-visible {
+  background: var(--background-accent);
+}
+
 /* Certifications — badge cards */
 
 .certifications-contents {

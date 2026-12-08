@@ -9,14 +9,14 @@ A portfolio documenting my transition from BIM engineering to cybersecurity. I w
 
 ## Features
 
-- About, Experience, Training, Certifications, and Write-ups sections
+- About, Experience, Training, Certifications, Write-ups, and Contact sections
 - Clickable GitHub star count for the write-ups repository, loaded from the GitHub API and cached for 15 minutes per browser session
 - Badge cards in the Certifications section that link to Credly for verification
 - Responsive layouts for mobile, tablet, and desktop
 - Sticky section headings on smaller screens and a sticky introduction on desktop
 - Internal navigation with smooth scrolling
 - Active section indicators in the desktop navigation that follow scrolling, with `aria-current` for assistive technology
-- Links to GitHub and LinkedIn
+- Links to GitHub, LinkedIn, TryHackMe and email, plus a Contact section
 - Custom favicon and a back-to-top button
 - A small easter egg for curious visitors: a console hint that leads to a mini capture-the-flag challenge
 - Accessible names for icon links
@@ -47,7 +47,7 @@ See [audit-report.txt](audit-report.txt) for the accessibility review of an earl
 
 The canonical address is `https://dannyevers.xyz/`. The page includes a descriptive title, meta description, Open Graph sharing information, and JSON-LD describing the same public profile shown on the page.
 
-`robots.txt` allows crawling and points to `sitemap.xml`, which lists the homepage. The About, Experience, Training, Certifications, and Write-ups sections are anchors within that page, so they do not need separate sitemap entries. Submit `https://dannyevers.xyz/sitemap.xml` in Google Search Console after deployment, then inspect the homepage and request indexing. These settings help search engines discover and understand the site; they do not guarantee indexing, rankings, or a rich result.
+`robots.txt` allows crawling and points to `sitemap.xml`, which lists the homepage. The About, Experience, Training, Certifications, Write-ups, and Contact sections are anchors within that page, so they do not need separate sitemap entries. Submit `https://dannyevers.xyz/sitemap.xml` in Google Search Console after deployment, then inspect the homepage and request indexing. These settings help search engines discover and understand the site; they do not guarantee indexing, rankings, or a rich result.
 
 ## Run Locally
 
