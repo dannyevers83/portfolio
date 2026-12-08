@@ -23,6 +23,12 @@ html {
   }
 }
 
+/* Same text selection colours as the portfolio */
+::selection {
+  background: var(--color-accent);
+  color: #0f172a;
+}
+
 body {
   margin: 0;
   background: var(--color-bg);
