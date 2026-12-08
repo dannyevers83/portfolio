@@ -525,6 +525,38 @@ footer p {
   }
 }
 
+/* About — family emoji on hover or tap */
+
+.family {
+  white-space: nowrap;
+  cursor: default;
+  border-radius: 0.25rem;
+}
+
+/* The emoji sits after the last word of the paragraph, so it never covers text. */
+.family-emoji {
+  display: inline-block;
+  margin-left: 0.4em;
+  opacity: 0;
+  transform: translateY(0.25rem);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.family:hover .family-emoji,
+.family:focus .family-emoji {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .family-emoji {
+    transition: none;
+    transform: none;
+  }
+}
+
 /* Section introduction */
 
 .section-intro {
