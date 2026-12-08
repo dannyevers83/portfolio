@@ -167,3 +167,17 @@ async function loadStarCount(link) {
 }
 
 document.querySelectorAll('[data-github-repo]').forEach(loadStarCount);
+
+/* ========================================
+   Easter egg — a hint for curious visitors
+   ======================================== */
+
+console.log(
+  '%c> whoami\n%cdannyevers — aspiring security analyst',
+  'color: #5eead4; font-family: monospace; font-size: 14px;',
+  'color: #e2e8f0; font-family: monospace; font-size: 14px;',
+);
+console.log(
+  '%cLooking for flags? Every good recon starts with the file that tells robots where not to go. 🤖',
+  'color: #94a3b8; font-family: monospace;',
+);

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /secret/
 
 Sitemap: https://dannyevers.xyz/sitemap.xml

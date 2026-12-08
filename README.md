@@ -18,6 +18,7 @@ A portfolio documenting my transition from BIM engineering to cybersecurity. I w
 - Active section indicators in the desktop navigation that follow scrolling, with `aria-current` for assistive technology
 - Links to GitHub and LinkedIn
 - Custom favicon and a back-to-top button
+- A small easter egg for curious visitors: a console hint that leads to a mini capture-the-flag challenge
 - Accessible names for icon links
 - A keyboard skip link, visible link focus styles, and section headings available to screen readers on desktop
 - Semibold links in paragraphs, visible keyboard focus outlines, readable date text, and larger social/back-to-top link targets
