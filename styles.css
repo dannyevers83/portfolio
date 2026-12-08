@@ -525,6 +525,12 @@ footer p {
   }
 }
 
+/* Section introduction */
+
+.section-intro {
+  font-size: 1rem;
+}
+
 /* Certifications — badge cards */
 
 .certifications-contents {
