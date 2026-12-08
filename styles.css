@@ -525,12 +525,35 @@ footer p {
   }
 }
 
-/* Credly badge embed */
+/* Certifications — Credly badges */
+
+.certifications-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  width: 150px;
+}
+
+.badge-card figcaption {
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 .credly-badge {
-  margin-top: 0.5rem;
+  min-height: 270px;
 }
 
 .credly-badge iframe {
   border: 0;
+  border-radius: 0.5rem;
+  background: #f8fafc;
   max-width: 100%;
 }
