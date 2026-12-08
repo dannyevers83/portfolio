@@ -17,7 +17,7 @@ A portfolio documenting my transition from BIM engineering to cybersecurity. I w
 - Internal navigation with smooth scrolling
 - Active section indicators in the desktop navigation that follow scrolling, with `aria-current` for assistive technology
 - Links to GitHub, LinkedIn, TryHackMe and email, plus a Contact section
-- Custom favicon and a back-to-top button
+- Custom favicon in several sizes (including 48px multiples for Google Search) and a back-to-top button
 - A small easter egg for curious visitors: a console hint that leads to a mini capture-the-flag challenge
 - Accessible names for icon links
 - A keyboard skip link, visible link focus styles, and section headings available to screen readers on desktop
@@ -61,6 +61,7 @@ Serve the project folder as the website root so the `/public/` paths work correc
 
 ```text
 .
+├── favicon.ico
 ├── index.html
 ├── script.js
 ├── styles.css
@@ -68,7 +69,8 @@ Serve the project folder as the website root so the `/public/` paths work correc
 ├── sitemap.xml
 ├── public/
 │   ├── badge-tryhackme-sec0.webp
-│   ├── favicon-32x32.png
+│   ├── apple-touch-icon.png
+│   ├── favicon-32x32.png … favicon-192x192.png
 │   └── og-image.png
 ├── .gitignore
 └── README.md
