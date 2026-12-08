@@ -10,6 +10,7 @@ A portfolio documenting my transition from BIM engineering to cybersecurity. I w
 ## Features
 
 - About, Experience, Training, Certifications, and Write-ups sections
+- Clickable GitHub star count for the write-ups repository, loaded from the GitHub API and cached for 15 minutes per browser session
 - Badge cards in the Certifications section that link to Credly for verification
 - Responsive layouts for mobile, tablet, and desktop
 - Sticky section headings on smaller screens and a sticky introduction on desktop
@@ -28,7 +29,7 @@ A portfolio documenting my transition from BIM engineering to cybersecurity. I w
 
 - **HTML5** — page structure and content
 - **CSS3** — styling, custom properties, and hover effects
-- **JavaScript** — update the current section indicator
+- **JavaScript** — update the current section indicator and fetch the GitHub star count
 - **Flexbox and CSS Grid** — layout and alignment
 - **Media queries** — responsive styling at 640px and 1024px
 - **Google Fonts** — Inter typography
