@@ -47,7 +47,7 @@ See [audit-report.txt](audit-report.txt) for the accessibility review of an earl
 
 The canonical address is `https://dannyevers.xyz/`. The page includes a descriptive title, meta description, Open Graph sharing information, and JSON-LD describing the same public profile shown on the page.
 
-`robots.txt` allows crawling and points to `sitemap.xml`, which lists the homepage. The About, Experience, Training, Certifications, Write-ups, and Contact sections are anchors within that page, so they do not need separate sitemap entries. Submit `https://dannyevers.xyz/sitemap.xml` in Google Search Console after deployment, then inspect the homepage and request indexing. These settings help search engines discover and understand the site; they do not guarantee indexing, rankings, or a rich result.
+`robots.txt` allows crawling and points to `sitemap.xml`, which lists the homepage and each write-up page. The About, Experience, Training, Certifications, Write-ups, and Contact sections are anchors within that page, so they do not need separate sitemap entries. Submit `https://dannyevers.xyz/sitemap.xml` in Google Search Console after deployment, then inspect the homepage and request indexing. These settings help search engines discover and understand the site; they do not guarantee indexing, rankings, or a rich result.
 
 ## Run Locally
 
@@ -67,6 +67,9 @@ Serve the project folder as the website root so the `/public/` paths work correc
 ├── styles.css
 ├── robots.txt
 ├── sitemap.xml
+├── writeups/
+│   ├── writeup.css
+│   └── pre-security/index.html
 ├── public/
 │   ├── badge-tryhackme-sec0.webp
 │   ├── apple-touch-icon.png

@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TryHackMe Pre Security Write-up | Danny Evers</title>
+    <meta
+      name="description"
+      content="A write-up of TryHackMe's Pre Security learning path: computer fundamentals, operating systems, software basics, networking and the OSI model, how the web works, and the CIA triad and cryptography."
+    />
+    <link rel="canonical" href="https://dannyevers.xyz/writeups/pre-security/" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content="Danny Evers" />
+    <meta property="og:title" content="TryHackMe Pre Security Write-up | Danny Evers" />
+    <meta
+      property="og:description"
+      content="What the Pre Security path covers, module by module, from computer fundamentals to the CIA triad."
+    />
+    <meta property="og:url" content="https://dannyevers.xyz/writeups/pre-security/" />
+    <meta property="og:image" content="https://dannyevers.xyz/public/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "TryHackMe Pre Security Write-up",
+        "url": "https://dannyevers.xyz/writeups/pre-security/",
+        "datePublished": "2026-12-08",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "@id": "https://dannyevers.xyz/#person",
+          "name": "Danny Evers",
+          "url": "https://dannyevers.xyz/"
+        }
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/public/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/public/favicon-192x192.png" />
+    <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/writeups/writeup.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Danny Evers</a>
+      <span aria-hidden="true">/</span>
+      <a href="/#write-ups">Write-ups</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Pre Security</span>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <article>
+        <header>
+          <p class="eyebrow">TryHackMe learning path · Write-up</p>
+          <h1>Pre Security</h1>
+          <dl class="meta">
+            <div>
+              <dt>Status</dt>
+              <dd>Completed · December 2026</dd>
+            </div>
+            <div>
+              <dt>Certification</dt>
+              <dd>
+                <a
+                  href="https://www.credly.com/badges/4d1b2b89-2f8d-425a-bd8d-ec806507b6dd/public_url"
+                  target="_blank"
+                  >Pre Security (SEC0)</a
+                >
+              </dd>
+            </div>
+            <div>
+              <dt>Profile</dt>
+              <dd>
+                <a href="https://tryhackme.com/p/dannyevers83" target="_blank"
+                  >tryhackme.com/p/dannyevers83</a
+                >
+              </dd>
+            </div>
+          </dl>
+        </header>
+
+        <blockquote>
+          To attack or defend any technology, you first need to understand what
+          powers it.
+        </blockquote>
+
+        <p>
+          Pre Security is TryHackMe's starting point for cyber security. It
+          needs no prior knowledge. It covers how computers, operating systems,
+          software, networks and the web work, and how real-world attacks and
+          defences connect to all of them.
+        </p>
+        <p>
+          This write-up summarises the concepts each module covers. It contains
+          no room answers or flags.
+        </p>
+
+        <nav class="toc" aria-labelledby="toc-heading">
+          <h2 id="toc-heading">Contents</h2>
+          <ol>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#computer-fundamentals">Computer Fundamentals</a></li>
+            <li><a href="#operating-systems-basics">Operating Systems Basics</a></li>
+            <li><a href="#software-basics">Software Basics</a></li>
+            <li><a href="#network-fundamentals">Network Fundamentals</a></li>
+            <li><a href="#how-the-web-works">How The Web Works</a></li>
+            <li><a href="#attacks-and-defenses">Attacks and Defenses</a></li>
+            <li><a href="#key-takeaways">Key takeaways</a></li>
+            <li><a href="#whats-next">What's next</a></li>
+          </ol>
+        </nav>
+
+        <section id="introduction">
+          <h2>1. Introduction</h2>
+          <p class="rooms">
+            <strong>Rooms:</strong> Offensive Security Intro · Defensive Security
+            Intro · Careers in Cyber
+          </p>
+          <ul>
+            <li>
+              <strong>Offensive security</strong> means breaking into systems on
+              purpose, with permission, to find weaknesses before criminals do.
+              Penetration testers and red teamers do this.
+            </li>
+            <li>
+              <strong>Defensive security</strong> means preventing, detecting
+              and responding to attacks. This includes the work of a Security
+              Operations Centre (SOC), incident response and threat intelligence.
+            </li>
+            <li>
+              Cyber security has many career paths, such as security analyst,
+              penetration tester, incident responder and security engineer. Most
+              need the same foundation in systems and networking.
+            </li>
+          </ul>
+        </section>
+
+        <section id="computer-fundamentals">
+          <h2>2. Computer Fundamentals</h2>
+          <p class="rooms">
+            <strong>Rooms:</strong> Inside a Computer System · Computer Types ·
+            Client-Server Basics · Virtualisation Basics · Cloud Computing
+            Fundamentals
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Concept</th><th scope="col">Summary</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Hardware</th>
+                  <td>
+                    The CPU processes instructions, RAM holds data that is in
+                    use, and storage keeps data when the power is off. The
+                    motherboard connects everything.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Computer types</th>
+                  <td>
+                    Desktops, laptops, servers, smartphones and embedded or IoT
+                    devices are all computers, built for different tasks.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Client-server</th>
+                  <td>
+                    A client (such as a browser) sends a request. A server
+                    processes it and sends back a response. Most of the internet
+                    works this way.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Virtualisation</th>
+                  <td>
+                    A hypervisor runs several virtual machines (VMs) on one
+                    physical machine, each isolated from the others.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Cloud computing</th>
+                  <td>
+                    Computing resources rented on demand. The main models are
+                    IaaS (infrastructure), PaaS (platform) and SaaS (software).
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="operating-systems-basics">
+          <h2>3. Operating Systems Basics</h2>
+          <p class="rooms">
+            <strong>Rooms:</strong> Operating Systems: Introduction · Windows
+            Basics · Linux CLI Basics · Windows CLI Basics · Operating System
+            Security
+          </p>
+          <ul>
+            <li>
+              The <strong>operating system</strong> manages the hardware,
+              processes, memory, files and users. The <strong>kernel</strong> is
+              its core.
+            </li>
+            <li>
+              <strong>Windows</strong> is mostly used through its graphical
+              interface. It also has a command line (Command Prompt and
+              PowerShell).
+            </li>
+            <li>
+              <strong>Linux</strong> is often used through the command line, for
+              example to move around the file system, read files and search
+              through text.
+            </li>
+            <li>
+              <strong>OS security</strong> rests on a few principles:
+              <ul>
+                <li>Use strong authentication.</li>
+                <li>Give users only the permissions they need (least privilege).</li>
+                <li>Keep the system updated.</li>
+                <li>Limit what runs on the machine.</li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
+        <section id="software-basics">
+          <h2>4. Software Basics</h2>
+          <p class="rooms">
+            <strong>Rooms:</strong> Data Representation · Data Encoding · Python:
+            Simple Demo · JavaScript: Simple Demo · Database SQL Basics
+          </p>
+          <ul>
+            <li>
+              Computers store everything as <strong>binary</strong>.
+              <strong>Decimal</strong> and <strong>hexadecimal</strong> are other
+              ways to write the same values. Hexadecimal is common in security
+              tools.
+            </li>
+            <li>
+              <strong>Encoding</strong> converts data into another format, such
+              as ASCII, UTF-8 or Base64. Encoding is <strong>not</strong>
+              encryption: anyone can decode it.
+            </li>
+            <li>
+              <strong>Python</strong> and <strong>JavaScript</strong> are two
+              widely used languages. Python is popular for scripting and
+              automation, and JavaScript runs in the browser.
+            </li>
+            <li>
+              <strong>SQL</strong> reads and changes data in a database, for
+              example with <code>SELECT ... FROM ... WHERE ...</code>. Knowing
+              how queries work is the basis for understanding attacks such as
+              SQL injection.
+            </li>
+          </ul>
+        </section>
+
+        <section id="network-fundamentals">
+          <h2>5. Network Fundamentals</h2>
+          <p class="rooms">
+            <strong>Rooms:</strong> What is Networking? · Intro to LAN · OSI
+            Model · Packets &amp; Frames · Extending Your Network
+          </p>
+          <ul>
+            <li>
+              <strong>Addressing:</strong> devices are identified by an
+              <strong>IP address</strong> (logical, used for routing) and a
+              <strong>MAC address</strong> (physical, assigned to the network
+              interface).
+            </li>
+            <li>
+              <strong>LAN:</strong>
+              <ul>
+                <li>
+                  <strong>Topologies</strong> describe how devices are
+                  connected, for example star, bus or ring.
+                </li>
+                <li>
+                  <strong>Devices:</strong> switches connect devices within a
+                  network, and routers connect networks to each other.
+                </li>
+                <li>
+                  <strong>Protocols:</strong> DHCP hands out IP addresses
+                  automatically, and ARP links an IP address to a MAC address.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>OSI model:</strong> seven layers that describe how data
+              travels across a network:
+              <div class="table-wrap">
+                <table class="compact">
+                  <thead>
+                    <tr><th scope="col">Layer</th><th scope="col">Name</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>7</td><td>Application</td></tr>
+                    <tr><td>6</td><td>Presentation</td></tr>
+                    <tr><td>5</td><td>Session</td></tr>
+                    <tr><td>4</td><td>Transport</td></tr>
+                    <tr><td>3</td><td>Network</td></tr>
+                    <tr><td>2</td><td>Data Link</td></tr>
+                    <tr><td>1</td><td>Physical</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li>
+              <strong>Packets and frames:</strong> data is split into packets
+              (layer 3) and frames (layer 2).
+              <ul>
+                <li>
+                  <strong>TCP</strong> is reliable. It sets up a connection with
+                  the three-way handshake (SYN, SYN/ACK, ACK) before it sends
+                  data.
+                </li>
+                <li><strong>UDP</strong> is faster but gives no delivery guarantee.</li>
+                <li>
+                  <strong>Ports</strong> identify which service on a machine
+                  receives the data.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Extending a network:</strong>
+              <ul>
+                <li>
+                  <strong>Port forwarding</strong> makes an internal service
+                  reachable from outside the network.
+                </li>
+                <li>
+                  <strong>Firewalls</strong> allow or block traffic based on
+                  rules.
+                </li>
+                <li>
+                  <strong>VPNs</strong> create an encrypted tunnel between
+                  networks.
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
+        <section id="how-the-web-works">
+          <h2>6. How The Web Works</h2>
+          <p class="rooms">
+            <strong>Rooms:</strong> DNS in Detail · HTTP in Detail · How Websites
+            Work · Putting it all together
+          </p>
+          <ul>
+            <li>
+              <strong>DNS</strong> translates domain names into IP addresses.
+              Common record types:
+              <div class="table-wrap">
+                <table class="compact">
+                  <thead>
+                    <tr><th scope="col">Record</th><th scope="col">Purpose</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>A / AAAA</td><td>Points a name to an IPv4 / IPv6 address</td></tr>
+                    <tr><td>CNAME</td><td>Points a name to another name</td></tr>
+                    <tr><td>MX</td><td>Mail server for the domain</td></tr>
+                    <tr>
+                      <td>TXT</td>
+                      <td>Free text, often used for verification and email security</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li>
+              <strong>HTTP</strong> is how browsers and web servers talk to each
+              other.
+              <ul>
+                <li>
+                  <strong>Requests</strong> use methods such as
+                  <code>GET</code> (fetch data) and <code>POST</code> (send
+                  data). They carry headers, and cookies keep state between
+                  requests.
+                </li>
+                <li>
+                  <strong>Responses</strong> come back with a status code: 2xx
+                  success, 3xx redirect, 4xx client error, 5xx server error.
+                </li>
+                <li><strong>HTTPS</strong> adds encryption.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Websites</strong> have a front end (HTML, CSS and
+              JavaScript in the browser) and a back end (server-side code and
+              databases). Mistakes in either can expose sensitive data or allow
+              injection.
+            </li>
+            <li>
+              <strong>Putting it all together:</strong> one page request touches
+              many parts: DNS, load balancers, CDNs, web application firewalls
+              (WAFs), web servers and databases. Each one is a possible point of
+              failure or attack.
+            </li>
+          </ul>
+        </section>
+
+        <section id="attacks-and-defenses">
+          <h2>7. Attacks and Defenses</h2>
+          <p class="rooms">
+            <strong>Rooms:</strong> The CIA Triad · Cryptography Concepts ·
+            Become a Hacker · Become a Defender
+          </p>
+          <ul>
+            <li>
+              The <strong>CIA triad</strong> describes the three goals of
+              security:
+              <ul>
+                <li>
+                  <strong>Confidentiality:</strong> only authorised people can
+                  see the data.
+                </li>
+                <li>
+                  <strong>Integrity:</strong> the data is not changed without
+                  permission.
+                </li>
+                <li>
+                  <strong>Availability:</strong> systems are there when they are
+                  needed.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Cryptography:</strong>
+              <ul>
+                <li>
+                  <strong>Symmetric encryption</strong> uses one shared key to
+                  encrypt and decrypt.
+                </li>
+                <li>
+                  <strong>Asymmetric encryption</strong> uses a public and
+                  private key pair.
+                </li>
+                <li>
+                  <strong>Hashing</strong> is one-way. It is used to check
+                  integrity and to store passwords.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Become a Hacker</strong> and
+              <strong>Become a Defender</strong> let you see the same scenario
+              from both sides: carrying out an attack and then detecting and
+              responding to it.
+            </li>
+          </ul>
+        </section>
+
+        <section id="key-takeaways">
+          <h2>Key takeaways</h2>
+          <ul>
+            <li>
+              <strong>Fundamentals first.</strong> You can't recognise something
+              abnormal on a system or network until you know what normal looks
+              like.
+            </li>
+            <li>
+              <strong>The OSI model is a map.</strong> It helps place where an
+              attack happens, such as ARP spoofing at layer 2, IP-based attacks
+              at layer 3, and web attacks at layer 7.
+            </li>
+            <li>
+              <strong>Encoding, hashing and encryption are different
+              things.</strong> Mixing them up is a common source of security
+              mistakes.
+            </li>
+            <li>
+              <strong>Offence and defence need each other.</strong> Understanding
+              how an attack works makes it easier to detect.
+            </li>
+          </ul>
+        </section>
+
+        <section id="whats-next">
+          <h2>What's next</h2>
+          <p>
+            My route follows the TryHackMe roadmap towards the Security Analyst
+            career track:
+          </p>
+          <ol>
+            <li><s>Pre Security (SEC0)</s> ✅</li>
+            <li><strong>Cyber Security 101 (SEC1)</strong>: in progress</li>
+            <li><strong>SOC Level 1 (SAL1)</strong>: up next</li>
+          </ol>
+        </section>
+
+        <footer class="article-footer">
+          <p>
+            Also on
+            <a
+              href="https://github.com/dannyevers83/tryhackme-writeups/tree/main/pre-security"
+              target="_blank"
+              >GitHub</a
+            >.
+          </p>
+          <p><a href="/#write-ups">← Back to all write-ups</a></p>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
