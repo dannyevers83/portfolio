@@ -10,7 +10,7 @@ A portfolio documenting my transition from BIM engineering to cybersecurity. I w
 ## Features
 
 - About, Experience, and Certifications sections
-- Embedded Credly badges in the Certifications section
+- Badge cards in the Certifications section that link to Credly for verification
 - Responsive layouts for mobile, tablet, and desktop
 - Sticky section headings on smaller screens and a sticky introduction on desktop
 - Internal navigation with smooth scrolling
