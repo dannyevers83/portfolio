@@ -9,7 +9,7 @@ A portfolio documenting my transition from BIM engineering to cybersecurity. I w
 
 ## Features
 
-- About, Experience, and Certifications sections
+- About, Experience, Training, and Certifications sections
 - Badge cards in the Certifications section that link to Credly for verification
 - Responsive layouts for mobile, tablet, and desktop
 - Sticky section headings on smaller screens and a sticky introduction on desktop
@@ -45,7 +45,7 @@ See [audit-report.txt](audit-report.txt) for the accessibility review of an earl
 
 The canonical address is `https://dannyevers.xyz/`. The page includes a descriptive title, meta description, Open Graph sharing information, and JSON-LD describing the same public profile shown on the page.
 
-`robots.txt` allows crawling and points to `sitemap.xml`, which lists the homepage. The About, Experience, and Certifications sections are anchors within that page, so they do not need separate sitemap entries. Submit `https://dannyevers.xyz/sitemap.xml` in Google Search Console after deployment, then inspect the homepage and request indexing. These settings help search engines discover and understand the site; they do not guarantee indexing, rankings, or a rich result.
+`robots.txt` allows crawling and points to `sitemap.xml`, which lists the homepage. The About, Experience, Training, and Certifications sections are anchors within that page, so they do not need separate sitemap entries. Submit `https://dannyevers.xyz/sitemap.xml` in Google Search Console after deployment, then inspect the homepage and request indexing. These settings help search engines discover and understand the site; they do not guarantee indexing, rankings, or a rich result.
 
 ## Run Locally
 
