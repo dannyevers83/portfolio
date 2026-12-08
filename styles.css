@@ -547,13 +547,16 @@ footer p {
   text-align: center;
 }
 
-.credly-badge {
-  min-height: 270px;
+/* Credly's embed script replaces .credly-badge with an iframe. */
+.credly-badge,
+.badge-card iframe {
+  display: block;
+  width: 150px;
+  height: 270px;
 }
 
-.credly-badge iframe {
+.badge-card iframe {
   border: 0;
   border-radius: 0.5rem;
   background: #f8fafc;
-  max-width: 100%;
 }
