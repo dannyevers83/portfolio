@@ -1,4 +1,4 @@
-# Danny Evers — Cybersecurity Portfolio
+# Danny Evers — Aspiring Security Analyst
 
 A portfolio documenting my transition from BIM engineering to cybersecurity. I work as a BIM engineer at Klictet and learn cybersecurity through hands-on labs on [TryHackMe](https://tryhackme.com/).
 
@@ -22,7 +22,7 @@ A portfolio documenting my transition from BIM engineering to cybersecurity. I w
 - Accessible names for icon links
 - A keyboard skip link, visible link focus styles, and section headings available to screen readers on desktop
 - Semibold links in paragraphs, visible keyboard focus outlines, readable date text, and larger social/back-to-top link targets
-- Canonical URL, social sharing metadata, and structured public profile information
+- Canonical URL, social sharing metadata with a preview image, and structured public profile information
 - A robots.txt file and XML sitemap for search engine discovery
 - Only the Inter font weights used by the stylesheet are requested
 
@@ -67,7 +67,9 @@ Serve the project folder as the website root so the `/public/` paths work correc
 ├── robots.txt
 ├── sitemap.xml
 ├── public/
-│   └── favicon-32x32.png
+│   ├── badge-tryhackme-sec0.webp
+│   ├── favicon-32x32.png
+│   └── og-image.png
 ├── .gitignore
 └── README.md
 ```
