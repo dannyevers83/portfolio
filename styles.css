@@ -524,3 +524,13 @@ footer p {
     transition: none;
   }
 }
+
+/* Credly badge embed */
+.credly-badge {
+  margin-top: 0.5rem;
+}
+
+.credly-badge iframe {
+  border: 0;
+  max-width: 100%;
+}
