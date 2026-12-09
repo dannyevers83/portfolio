@@ -31,7 +31,7 @@
         "headline": "TryHackMe Cyber Security 101 Write-up",
         "url": "https://dannyevers.xyz/writeups/cyber-security-101/",
         "datePublished": "2026-12-08",
-        "dateModified": "2026-12-08",
+        "dateModified": "2026-12-09",
         "inLanguage": "en",
         "author": {
           "@type": "Person",
@@ -107,6 +107,7 @@
             <li><a href="#introduction">Introduction to Cyber Security</a></li>
             <li><a href="#linux-fundamentals">Linux Fundamentals</a></li>
             <li><a href="#windows-and-ad-fundamentals">Windows and AD Fundamentals</a></li>
+            <li><a href="#command-line">Command Line</a></li>
             <li><a href="#key-takeaways">Key takeaways so far</a></li>
             <li><a href="#whats-next">What's next</a></li>
           </ol>
@@ -420,6 +421,142 @@
               </tbody>
             </table>
           </div>
+
+          <p>
+            <strong>How it fits together.</strong> Users and computers are
+            sorted into OUs, for example per department, and computers into
+            <em>Workstations</em>, <em>Servers</em> and
+            <em>Domain Controllers</em>. GPOs set the rules for each OU. Security
+            groups decide who may access what. With
+            <strong>delegation</strong>, a user gets control over one OU only. A
+            helpdesk employee can then reset passwords for one department
+            without becoming a domain admin. The default <em>Users</em> and
+            <em>Computers</em> containers are not OUs, so GPOs cannot be linked
+            to them.
+          </p>
+          <p><strong>Logging in with Kerberos</strong>, simplified:</p>
+          <ol>
+            <li>
+              The user logs in and receives a
+              <strong>Ticket Granting Ticket (TGT)</strong> from the Key
+              Distribution Centre (KDC) on the Domain Controller.
+            </li>
+            <li>
+              To use a service, such as a file share, the user shows the TGT and
+              receives a <strong>service ticket</strong> for that service.
+            </li>
+            <li>
+              The user presents the service ticket to the service. The password
+              itself is never sent over the network.
+            </li>
+          </ol>
+          <p>
+            NTLM uses a challenge-response instead. It is older and weaker, but
+            still used for backwards compatibility.
+          </p>
+          <p>
+            <strong>Why it matters for a SOC analyst.</strong> Attackers who get
+            into a network almost always go after AD, because control over AD
+            means control over every account and computer. On the Domain
+            Controller, Windows logs events that point to this, for example:
+          </p>
+          <div class="table-wrap">
+            <table class="compact">
+              <thead>
+                <tr><th scope="col">Event ID</th><th scope="col">Meaning</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>4624 / 4625</td><td>Successful / failed logon</td></tr>
+                <tr><td>4720</td><td>A user account was created</td></tr>
+                <tr><td>4728</td><td>A member was added to a security group, such as <em>Domain Admins</em></td></tr>
+                <tr><td>4740</td><td>A user account was locked out</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="command-line">
+          <h2>4. Command Line</h2>
+          <p class="rooms">
+            <strong>Rooms so far:</strong> Windows Command Line
+          </p>
+          <p>
+            The graphical interface is not always available, for example on a
+            remote server. The command line is faster, can be scripted and works
+            over a remote connection.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Category</th><th scope="col">Commands</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">System</th>
+                  <td>
+                    <code>ver</code> and <code>systeminfo</code> show the Windows version and system details.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Network</th>
+                  <td>
+                    <code>ipconfig /all</code> shows the network settings. <code>ping</code> tests whether a host responds, <code>tracert</code> shows the route to it and <code>nslookup</code> looks up DNS records.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Connections</th>
+                  <td>
+                    <code>netstat -abon</code> lists all connections and listening ports (<code>-a</code>), the program behind each one (<code>-b</code>, needs admin), its process ID (<code>-o</code>) and numeric addresses (<code>-n</code>).
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Files and folders</th>
+                  <td>
+                    <code>cd</code>, <code>dir</code>, <code>tree</code>, <code>mkdir</code>, <code>rmdir</code>, <code>type</code>, <code>more</code>, <code>copy</code>, <code>move</code> and <code>del</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Processes</th>
+                  <td>
+                    <code>tasklist</code> lists running processes, and <code>taskkill</code> stops one, for example by its process ID.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Power</th>
+                  <td>
+                    <code>shutdown /r</code> restarts, <code>/s</code> shuts down and <code>/a</code> cancels a scheduled shutdown.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Help</th>
+                  <td>
+                    Add <code>/?</code> to any command, for example <code>ipconfig /?</code>.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            A quick way to create and read a text file:
+            <code>echo Hello &gt; hello.txt</code>, then
+            <code>type hello.txt</code>.
+          </p>
+          <p>Many commands have a direct Linux counterpart:</p>
+          <div class="table-wrap">
+            <table class="compact">
+              <thead>
+                <tr><th scope="col">Task</th><th scope="col">Linux</th><th scope="col">Windows</th></tr>
+              </thead>
+              <tbody>
+                    <tr><td>Read a file</td><td><code>cat</code></td><td><code>type</code></td></tr>
+                    <tr><td>List a folder</td><td><code>ls</code></td><td><code>dir</code></td></tr>
+                    <tr><td>Network settings</td><td><code>ip a</code></td><td><code>ipconfig</code></td></tr>
+                    <tr><td>List processes</td><td><code>ps</code></td><td><code>tasklist</code></td></tr>
+                    <tr><td>Stop a process</td><td><code>kill</code></td><td><code>taskkill</code></td></tr>
+                    <tr><td>Get help</td><td><code>man</code></td><td><code>/?</code></td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section id="key-takeaways">
@@ -438,6 +575,12 @@
               <strong>Permissions are the core of security</strong>, on both
               operating systems and in AD. Least privilege keeps the damage small
               when an account is compromised.
+            </li>
+            <li>
+              <strong>Connections lead to processes.</strong>
+              <code>netstat -abon</code> links a suspicious network connection to
+              the program and process ID behind it, and <code>taskkill</code> can
+              stop it.
             </li>
             <li>
               <strong>AD is a prime target.</strong> Whoever controls the Domain
