@@ -592,7 +592,7 @@
           <h2>5. Networking</h2>
           <p class="rooms">
             <strong>Rooms so far:</strong> Networking Concepts · Networking
-            Essentials
+            Essentials · Networking Core Protocols
           </p>
           <p>This module goes deeper than Pre Security: how data actually finds its way across networks.</p>
 
@@ -620,6 +620,65 @@
               </tbody>
             </table>
           </div>
+
+          <h3>Networking Core Protocols</h3>
+          <p>
+            Every service listens on a default port. Knowing them makes logs and
+            alerts much easier to read.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Protocol</th><th scope="col">Transport</th><th scope="col">Port</th><th scope="col">What it does</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Telnet</th><td>TCP</td><td>23</td><td>Remote command line, without encryption</td></tr>
+                <tr><th scope="row">DNS</th><td>UDP or TCP</td><td>53</td><td>Translates domain names into IP addresses</td></tr>
+                <tr><th scope="row">HTTP</th><td>TCP</td><td>80</td><td>Transfers web pages</td></tr>
+                <tr><th scope="row">HTTPS</th><td>TCP</td><td>443</td><td>HTTP over an encrypted connection</td></tr>
+                <tr><th scope="row">FTP</th><td>TCP</td><td>21</td><td>Uploads and downloads files</td></tr>
+                <tr><th scope="row">SMTP</th><td>TCP</td><td>25</td><td>Sends email</td></tr>
+                <tr><th scope="row">POP3</th><td>TCP</td><td>110</td><td>Downloads email, usually removing it from the server</td></tr>
+                <tr><th scope="row">IMAP</th><td>TCP</td><td>143</td><td>Reads email while keeping it on the server, in sync across devices</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>WHOIS</strong> shows who registered a domain name.</li>
+            <li>
+              Telnet, HTTP, FTP, SMTP, POP3 and IMAP send everything, including
+              passwords, as <strong>plain text</strong>. Anyone who can capture
+              the traffic can read it.
+            </li>
+            <li>
+              With <code>telnet</code> or <code>nc</code> you can talk to most of
+              these services by hand. That shows exactly what a client normally
+              does for you.
+            </li>
+          </ul>
+          <p><strong>Most used commands per protocol:</strong></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Protocol</th><th scope="col">Connect</th><th scope="col">Commands inside the session</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Telnet</th><td><code>telnet &lt;ip&gt;</code> (port 23), or <code>telnet &lt;ip&gt; &lt;port&gt;</code> to reach another service</td><td>Log in with a username and password, then use normal shell commands. Press <code>Ctrl</code> + <code>]</code> and type <code>quit</code> to close the connection.</td></tr>
+                <tr><th scope="row">DNS</th><td><code>nslookup example.com</code> or <code>dig example.com</code></td><td>Ask for a record type with <code>nslookup -type=MX example.com</code> or <code>dig example.com MX</code></td></tr>
+                <tr><th scope="row">WHOIS</th><td><code>whois example.com</code></td><td>Shows the registrar, dates and name servers</td></tr>
+                <tr><th scope="row">HTTP</th><td><code>telnet &lt;ip&gt; 80</code></td><td><code>GET / HTTP/1.1</code>, then <code>Host: example.com</code> and an empty line</td></tr>
+                <tr><th scope="row">FTP</th><td><code>ftp &lt;ip&gt;</code></td><td><code>USER</code> and <code>PASS</code> to log in, <code>ls</code> to list, <code>get file.txt</code> to download, <code>put</code> to upload, <code>ascii</code> / <code>binary</code> for the transfer mode, <code>quit</code></td></tr>
+                <tr><th scope="row">SMTP</th><td><code>telnet &lt;ip&gt; 25</code></td><td><code>HELO</code>, <code>MAIL FROM:</code>, <code>RCPT TO:</code>, <code>DATA</code> (end the message with a line containing only <code>.</code>), <code>QUIT</code></td></tr>
+                <tr><th scope="row">POP3</th><td><code>telnet &lt;ip&gt; 110</code></td><td><code>USER</code>, <code>PASS</code>, <code>STAT</code> (count), <code>LIST</code> (messages), <code>RETR 1</code> (read message 1), <code>QUIT</code></td></tr>
+                <tr><th scope="row">IMAP</th><td><code>telnet &lt;ip&gt; 143</code></td><td><code>A LOGIN user pass</code>, <code>B SELECT inbox</code>, <code>C FETCH 1 body[]</code>, <code>D LOGOUT</code>. Every IMAP command starts with a tag of your choice.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Example: reading a web page by hand.</p>
+          <pre><code>telnet 10.10.10.10 80
+GET / HTTP/1.1
+Host: example.com
+</code></pre>
         </section>
 
         <section id="key-takeaways">
@@ -648,6 +707,11 @@
               <strong>Normal traffic is the baseline.</strong> Knowing how DHCP,
               ARP and ICMP normally behave makes it easier to spot abuse, such as
               ARP spoofing or ping sweeps.
+            </li>
+            <li>
+              <strong>Ports tell a story.</strong> A workstation that suddenly
+              connects to port 25 may be sending spam, and plain-text protocols
+              on the network are a risk worth flagging.
             </li>
             <li>
               <strong>Connections lead to processes.</strong>

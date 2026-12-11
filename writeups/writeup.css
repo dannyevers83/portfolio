@@ -254,3 +254,20 @@ s {
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
 }
+
+/* Multi-line code blocks */
+pre {
+  margin: 1rem 0 1.5rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  background: var(--background-accent, rgba(45, 212, 191, 0.1));
+  border-radius: 0.5rem;
+  line-height: 1.6;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  white-space: pre;
+}
