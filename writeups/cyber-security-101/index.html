@@ -31,7 +31,7 @@
         "headline": "TryHackMe Cyber Security 101 Write-up",
         "url": "https://dannyevers.xyz/writeups/cyber-security-101/",
         "datePublished": "2026-12-08",
-        "dateModified": "2026-12-09",
+        "dateModified": "2026-12-11",
         "inLanguage": "en",
         "author": {
           "@type": "Person",
@@ -108,6 +108,7 @@
             <li><a href="#linux-fundamentals">Linux Fundamentals</a></li>
             <li><a href="#windows-and-ad-fundamentals">Windows and AD Fundamentals</a></li>
             <li><a href="#command-line">Command Line</a></li>
+            <li><a href="#networking">Networking</a></li>
             <li><a href="#key-takeaways">Key takeaways so far</a></li>
             <li><a href="#whats-next">What's next</a></li>
           </ol>
@@ -478,13 +479,16 @@
         <section id="command-line">
           <h2>4. Command Line</h2>
           <p class="rooms">
-            <strong>Rooms so far:</strong> Windows Command Line
+            <strong>Rooms:</strong> Windows Command Line · Windows PowerShell ·
+            Linux Shells
           </p>
           <p>
             The graphical interface is not always available, for example on a
             remote server. The command line is faster, can be scripted and works
             over a remote connection.
           </p>
+
+          <h3>Windows Command Line</h3>
           <div class="table-wrap">
             <table>
               <thead>
@@ -557,6 +561,65 @@
               </tbody>
             </table>
           </div>
+
+          <h3>Windows PowerShell</h3>
+          <p>PowerShell is the more powerful successor to the Windows command line. The big difference: commands pass <strong>objects</strong> instead of plain text, so you can filter and sort on properties.</p>
+          <ul>
+            <li>Commands are <strong>cmdlets</strong> named <em>Verb-Noun</em>, such as <code>Get-Process</code>. <code>Get-Help</code> explains a cmdlet, <code>Get-Command</code> lists them and <code>Get-Alias</code> shows short names such as <code>dir</code> and <code>ls</code>.</li>
+            <li><strong>Files:</strong> <code>Get-ChildItem</code>, <code>Set-Location</code>, <code>New-Item</code>, <code>Copy-Item</code>, <code>Move-Item</code>, <code>Remove-Item</code> and <code>Get-Content</code>.</li>
+            <li><strong>The pipeline:</strong> <code>|</code> passes objects to the next cmdlet. <code>Where-Object</code> filters, <code>Sort-Object</code> sorts, <code>Select-Object</code> picks properties and <code>Select-String</code> searches text, like <code>grep</code>.</li>
+            <li><strong>System and network:</strong> <code>Get-ComputerInfo</code>, <code>Get-LocalUser</code> and <code>Get-NetIPConfiguration</code>.</li>
+            <li><strong>Useful for security:</strong> <code>Get-Process</code>, <code>Get-Service</code> and <code>Get-NetTCPConnection</code> show what is running and connected. <code>Get-FileHash</code> calculates a file's hash to compare it against known malware. <code>Invoke-Command</code> runs commands on remote machines.</li>
+          </ul>
+          <p>Example: <code>Get-Process | Sort-Object CPU -Descending | Select-Object -First 5</code> shows the five processes that use the most CPU.</p>
+
+          <h3>Linux Shells</h3>
+          <p>A <strong>shell</strong> is the program that reads your commands and passes them to the operating system.</p>
+          <ul>
+            <li>Common shells are <strong>Bash</strong> (the default on most systems), <strong>Zsh</strong> (many plugins and themes) and <strong>Fish</strong> (user-friendly, with suggestions as you type). <code>echo $SHELL</code> shows the current shell, and <code>cat /etc/shells</code> lists the installed ones.</li>
+            <li>
+              <strong>Shell scripts</strong> automate tasks:
+              <ul>
+                <li>The first line, the <strong>shebang</strong> <code>#!/bin/bash</code>, says which shell runs the script.</li>
+                <li>Scripts use <strong>variables</strong>, <code>read</code> for user input, <strong>loops</strong> (<code>for</code>) and <strong>conditions</strong> (<code>if</code>).</li>
+                <li><code>chmod +x script.sh</code> makes a script executable, and <code>./script.sh</code> runs it.</li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
+        <section id="networking">
+          <h2>5. Networking</h2>
+          <p class="rooms">
+            <strong>Rooms so far:</strong> Networking Concepts · Networking
+            Essentials
+          </p>
+          <p>This module goes deeper than Pre Security: how data actually finds its way across networks.</p>
+
+          <h3>Networking Concepts</h3>
+          <ul>
+            <li>The <strong>OSI model</strong> has seven layers. The <strong>TCP/IP model</strong> used in practice combines them into four: application, transport, internet and link.</li>
+            <li><strong>Encapsulation:</strong> every layer wraps the data with its own header on the way down, and the receiving side unwraps it on the way up.</li>
+            <li><strong>IP addresses and subnets:</strong> a subnet mask such as <code>/24</code> decides which part of the address is the network and which part is the host. Private ranges, which are not routed on the internet, are <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code> and <code>192.168.0.0/16</code>.</li>
+            <li><strong>TCP and UDP:</strong> TCP is reliable and sets up a connection with the three-way handshake. UDP is faster but does not guarantee delivery. <strong>Port numbers</strong> decide which service receives the data.</li>
+            <li>With <code>telnet</code> you can talk to a service by hand and see the raw protocol.</li>
+          </ul>
+
+          <h3>Networking Essentials</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Protocol</th><th scope="col">What it does</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">DHCP</th><td>Gives a device its IP settings automatically, in four steps: Discover, Offer, Request, Acknowledge (DORA).</td></tr>
+                <tr><th scope="row">ARP</th><td>Finds the MAC address that belongs to an IP address on the local network.</td></tr>
+                <tr><th scope="row">ICMP</th><td>Error and test messages. <code>ping</code> checks if a host responds, and <code>traceroute</code> (<code>tracert</code> on Windows) shows every router on the way.</td></tr>
+                <tr><th scope="row">Routing</th><td>Routers choose the path between networks, using routing protocols such as OSPF, RIP, EIGRP and BGP.</td></tr>
+                <tr><th scope="row">NAT</th><td>Lets many devices with private addresses share one public IP address.</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section id="key-takeaways">
@@ -575,6 +638,16 @@
               <strong>Permissions are the core of security</strong>, on both
               operating systems and in AD. Least privilege keeps the damage small
               when an account is compromised.
+            </li>
+            <li>
+              <strong>PowerShell works with objects.</strong> That makes it
+              powerful for admins, and for attackers too, which is why
+              PowerShell activity is closely monitored in a SOC.
+            </li>
+            <li>
+              <strong>Normal traffic is the baseline.</strong> Knowing how DHCP,
+              ARP and ICMP normally behave makes it easier to spot abuse, such as
+              ARP spoofing or ping sweeps.
             </li>
             <li>
               <strong>Connections lead to processes.</strong>
