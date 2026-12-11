@@ -97,7 +97,9 @@
         </p>
         <p>
           This is a living write-up. It covers the modules I have worked through
-          so far and grows as I progress. It summarises concepts and contains no
+          so far and grows as I progress. After the modules you'll find my
+          practice questions, a full command cheat sheet, my exam preparation, a
+          home lab plan and my career direction. It summarises concepts and contains no
           room answers or flags.
         </p>
 
@@ -109,6 +111,11 @@
             <li><a href="#windows-and-ad-fundamentals">Windows and AD Fundamentals</a></li>
             <li><a href="#command-line">Command Line</a></li>
             <li><a href="#networking">Networking</a></li>
+            <li><a href="#practice-questions">Practice questions</a></li>
+            <li><a href="#command-cheat-sheet">Command cheat sheet</a></li>
+            <li><a href="#sec1-exam">Preparing for the SEC1 exam</a></li>
+            <li><a href="#home-lab">Home lab plan</a></li>
+            <li><a href="#career-direction">Career direction: SOC or OT</a></li>
             <li><a href="#key-takeaways">Key takeaways so far</a></li>
             <li><a href="#whats-next">What's next</a></li>
           </ol>
@@ -423,6 +430,23 @@
             </table>
           </div>
 
+          <p><strong>AD as an office building.</strong> The easiest way to understand AD is to compare it to an office building.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">AD concept</th><th scope="col">Office comparison</th><th scope="col">What it is</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Domain</th><td>The whole company</td><td>Everything and everyone that belongs to the network, e.g. <code>company.local</code></td></tr>
+                <tr><th scope="row">Domain Controller (DC)</th><td>Reception and security desk</td><td>Holds the list of users and checks every login</td></tr>
+                <tr><th scope="row">Users and computers</th><td>Employees and workstations</td><td>The accounts in AD</td></tr>
+                <tr><th scope="row">OU (Organizational Unit)</th><td>Departments</td><td>Folders to organise objects; GPOs are linked here</td></tr>
+                <tr><th scope="row">Groups</th><td>Who has which key</td><td>Permissions are given to groups, not individuals</td></tr>
+                <tr><th scope="row">GPO (Group Policy)</th><td>House rules</td><td>Settings applied automatically, e.g. screen lock after 10 minutes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>OU vs group:</strong> an OU is <em>where</em> someone is filed (and which rules apply), a group is <em>what</em> someone may do. A user is in one OU but can be in many groups.</p>
           <p>
             <strong>How it fits together.</strong> Users and computers are
             sorted into OUs, for example per department, and computers into
@@ -681,6 +705,617 @@ Host: example.com
 </code></pre>
         </section>
 
+        <section id="practice-questions">
+          <h2>6. Practice questions</h2>
+          <p>Questions I used to test myself. Answers are hidden – click to reveal.</p>
+          <h3 id="active-directory">Active Directory</h3>
+          <details>
+            <summary>1. Which server checks who may log in to a Windows domain?</summary>
+            <p><strong>The Domain Controller.</strong> It stores all users and computers and checks every login.</p>
+          </details>
+          <details>
+            <summary>2. What is an OU mainly used for?</summary>
+            <p><strong>Organising users and computers and linking Group Policies to them.</strong></p>
+          </details>
+          <details>
+            <summary>3. All project leads need access to the project folder. Best approach?</summary>
+            <p><strong>Create a group "Project leads" and give that group the rights.</strong> New project leads are simply added to the group.</p>
+          </details>
+          <details>
+            <summary>4. What does a GPO do?</summary>
+            <p><strong>It applies settings and rules automatically to users or computers</strong>, e.g. screen lock or minimum password length.</p>
+          </details>
+          <details>
+            <summary>5. Which group has the most power in a Windows domain by default?</summary>
+            <p><strong>Domain Admins.</strong></p>
+          </details>
+          <details>
+            <summary>6. Why can't you link a GPO to the default "Users" container?</summary>
+            <p><strong>Because it is not an OU.</strong> GPOs link to OUs (or the domain).</p>
+          </details>
+          <details>
+            <summary>7. What does a user first receive from the KDC with Kerberos?</summary>
+            <p><strong>A Ticket Granting Ticket (TGT)</strong>, used to request service tickets.</p>
+          </details>
+          <details>
+            <summary>8. The helpdesk must reset passwords in one OU without becoming Domain Admin. How?</summary>
+            <p><strong>Delegation on that OU.</strong></p>
+          </details>
+          <details>
+            <summary>9. Which authentication protocol is the default in a modern AD domain?</summary>
+            <p><strong>Kerberos.</strong> NTLM is older and kept for compatibility.</p>
+          </details>
+          <details>
+            <summary>10. You created a new GPO and want a computer to apply it right away. What do you run?</summary>
+            <p><strong><code>gpupdate /force</code></strong></p>
+          </details>
+          <h3 id="powershell">PowerShell</h3>
+          <details>
+            <summary>11. How are PowerShell cmdlet names built?</summary>
+            <p><strong>Verb-Noun</strong>, e.g. <code>Get-Process</code>.</p>
+          </details>
+          <details>
+            <summary>12. Which cmdlet explains how another cmdlet works?</summary>
+            <p><strong><code>Get-Help</code></strong> (add <code>-Examples</code> for examples).</p>
+          </details>
+          <details>
+            <summary>13. Which cmdlet lists files and folders, like <code>dir</code>?</summary>
+            <p><strong><code>Get-ChildItem</code></strong></p>
+          </details>
+          <details>
+            <summary>14. What does <code>Get-Service | Where-Object {$_.Status -eq "Running"}</code> do?</summary>
+            <p><strong>It shows only the services that are currently running.</strong> Nothing is started or stopped.</p>
+          </details>
+          <details>
+            <summary>15. Which cmdlet searches for text in files, like grep?</summary>
+            <p><strong><code>Select-String</code></strong></p>
+          </details>
+          <details>
+            <summary>16. Which cmdlet gives a file hash to look up on VirusTotal?</summary>
+            <p><strong><code>Get-FileHash</code></strong></p>
+          </details>
+          <details>
+            <summary>17. Which cmdlet is the PowerShell equivalent of netstat?</summary>
+            <p><strong><code>Get-NetTCPConnection</code></strong></p>
+          </details>
+          <h3 id="windows">Windows</h3>
+          <details>
+            <summary>18. Which feature shows a pop-up asking permission before something runs with admin rights?</summary>
+            <p><strong>User Account Control (UAC).</strong></p>
+          </details>
+          <details>
+            <summary>19. Why are NTFS Alternate Data Streams interesting for attackers?</summary>
+            <p><strong>They can hide data that you don't see in File Explorer.</strong></p>
+          </details>
+          <details>
+            <summary>20. Which built-in tool shows logs such as failed logons?</summary>
+            <p><strong><code>eventvwr</code> (Event Viewer).</strong></p>
+          </details>
+          <details>
+            <summary>21. Where are the core Windows system files?</summary>
+            <p><strong><code>C:\Windows\System32</code></strong></p>
+          </details>
+          <details>
+            <summary>22. You typed <code>shutdown /s</code> by accident. How do you cancel?</summary>
+            <p><strong><code>shutdown /a</code></strong> (abort).</p>
+          </details>
+          <details>
+            <summary>23. What is <code>netstat -abon</code> used for in an investigation?</summary>
+            <p><strong>To see open connections and which program (PID) is behind them.</strong> Stop a suspicious one with <code>taskkill</code>.</p>
+          </details>
+          <details>
+            <summary>24. Why are Volume Shadow Copies interesting for ransomware?</summary>
+            <p><strong>They are restore points – ransomware deletes them so victims can't easily restore files.</strong></p>
+          </details>
+          <h3 id="soc-scenarios">SOC scenarios</h3>
+          <details>
+            <summary>25. Many Event ID 4625 events on one account. What does that mean?</summary>
+            <p><strong>Many failed logons – possibly someone guessing passwords (brute force).</strong> A following 4740 (lockout) is an extra signal.</p>
+          </details>
+          <details>
+            <summary>26. Event ID 4728 for the Domain Admins group. Why is that suspicious?</summary>
+            <p><strong>Someone was added to the most powerful group in the domain.</strong> Always verify.</p>
+          </details>
+          <details>
+            <summary>27. A normal workstation sends a lot of traffic to port 25. What could it mean?</summary>
+            <p><strong>Port 25 is SMTP – the PC may be sending spam (malware).</strong></p>
+          </details>
+          <details>
+            <summary>28. A web server returns many 404s in a short time. What could that be?</summary>
+            <p><strong>4xx = client error. Many 404s may mean someone is brute-forcing directories (e.g. with gobuster).</strong></p>
+          </details>
+          <h3 id="fundamentals">Fundamentals</h3>
+          <details>
+            <summary>29. "The password is safe, it's stored in Base64." What's wrong?</summary>
+            <p><strong>Base64 is encoding, not encryption – anyone can decode it.</strong></p>
+          </details>
+          <details>
+            <summary>30. Why are passwords usually hashed instead of encrypted?</summary>
+            <p><strong>Hashing is one-way – you can't reverse it to the password.</strong></p>
+          </details>
+          <details>
+            <summary>31. An attacker secretly changes amounts in a database. Which part of the CIA triad is violated?</summary>
+            <p><strong>Integrity.</strong></p>
+          </details>
+          <details>
+            <summary>32. At which OSI layer does ARP spoofing happen?</summary>
+            <p><strong>Layer 2 (Data Link)</strong> – ARP maps IP addresses to MAC addresses.</p>
+          </details>
+          <details>
+            <summary>33. Which DNS record points to a domain's mail server?</summary>
+            <p><strong>MX.</strong></p>
+          </details>
+          <details>
+            <summary>34. Which IP address is private: 8.8.8.8, 172.16.5.10, 52.10.20.30 or 1.1.1.1?</summary>
+            <p><strong>172.16.5.10</strong> (private ranges: 10/8, 172.16/12, 192.168/16).</p>
+          </details>
+          <details>
+            <summary>35. What is the order of the TCP three-way handshake?</summary>
+            <p><strong>SYN → SYN/ACK → ACK.</strong></p>
+          </details>
+          <details>
+            <summary>36. What does DORA stand for in DHCP?</summary>
+            <p><strong>Discover, Offer, Request, Acknowledge.</strong></p>
+          </details>
+          <details>
+            <summary>37. Which search engine finds internet-connected devices such as webcams or building management systems?</summary>
+            <p><strong>Shodan</strong> (or Censys).</p>
+          </details>
+          <details>
+            <summary>38. Why is Telnet unsafe for remote login?</summary>
+            <p><strong>It sends everything, including passwords, in plain text.</strong> Use SSH.</p>
+          </details>
+          <details>
+            <summary>39. What does <code>echo test &gt;&gt; log.txt</code> do?</summary>
+            <p><strong>It appends "test" to the end of log.txt</strong> (<code>&gt;</code> would overwrite).</p>
+          </details>
+          <details>
+            <summary>40. What does <code>mkdir backup &amp;&amp; cd backup</code> do?</summary>
+            <p><strong>It only changes into backup if the directory was created successfully.</strong></p>
+          </details>
+        </section>
+
+        <section id="command-cheat-sheet">
+          <h2>7. Command cheat sheet</h2>
+          <p>Everything from this path in one place, sorted by topic so I can find things fast.</p>
+          <h3 id="linux">7.1 Linux</h3>
+          <h4 id="navigation-and-basics">Navigation and basics</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>whoami</code></th><td>Current user</td><td><code>whoami</code></td></tr>
+                <tr><th scope="row"><code>pwd</code></th><td>Current directory</td><td><code>pwd</code></td></tr>
+                <tr><th scope="row"><code>ls</code></th><td>List files</td><td><code>ls -la</code> (incl. hidden files and permissions)</td></tr>
+                <tr><th scope="row"><code>cd</code></th><td>Change directory</td><td><code>cd /var/log</code></td></tr>
+                <tr><th scope="row"><code>cat</code></th><td>Show file contents</td><td><code>cat notes.txt</code></td></tr>
+                <tr><th scope="row"><code>echo</code></th><td>Print text</td><td><code>echo $SHELL</code></td></tr>
+                <tr><th scope="row"><code>man</code></th><td>Manual page</td><td><code>man find</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 id="files-and-directories">Files and directories</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>touch</code></th><td>Create empty file</td><td><code>touch test.txt</code></td></tr>
+                <tr><th scope="row"><code>mkdir</code></th><td>Create directory</td><td><code>mkdir backup</code></td></tr>
+                <tr><th scope="row"><code>cp</code></th><td>Copy</td><td><code>cp a.txt b.txt</code></td></tr>
+                <tr><th scope="row"><code>mv</code></th><td>Move / rename</td><td><code>mv old.txt new.txt</code></td></tr>
+                <tr><th scope="row"><code>rm</code></th><td>Delete</td><td><code>rm -r folder</code></td></tr>
+                <tr><th scope="row"><code>file</code></th><td>Show file type</td><td><code>file unknown.bin</code></td></tr>
+                <tr><th scope="row"><code>nano</code> / <code>vim</code></th><td>Text editors</td><td><code>nano config.txt</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 id="searching">Searching</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>find</code></th><td>Find files by name or type</td><td><code>find / -name "*.log" 2&gt;/dev/null</code></td></tr>
+                <tr><th scope="row"><code>grep</code></th><td>Find text inside files</td><td><code>grep -i "failed" /var/log/auth.log</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 id="shell-operators">Shell operators</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Operator</th><th scope="col">Meaning</th><th scope="col">Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>&amp;</code></th><td>Run in the background</td><td><code>sleep 60 &amp;</code></td></tr>
+                <tr><th scope="row"><code>&amp;&amp;</code></th><td>Run next command only if the first succeeds</td><td><code>mkdir backup &amp;&amp; cd backup</code></td></tr>
+                <tr><th scope="row"><code>&gt;</code></th><td>Write output to file (overwrite)</td><td><code>echo test &gt; log.txt</code></td></tr>
+                <tr><th scope="row"><code>&gt;&gt;</code></th><td>Append output to file</td><td><code>echo test &gt;&gt; log.txt</code></td></tr>
+                <tr><th scope="row"><code>|</code></th><td>Pipe output to the next command</td><td><code>cat auth.log | grep "Failed"</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 id="permissions-and-users">Permissions and users</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>ls -l</code></th><td>Show permissions (<code>rwx</code> for owner, group, others)</td><td><code>ls -l script.sh</code></td></tr>
+                <tr><th scope="row"><code>chmod</code></th><td>Change permissions</td><td><code>chmod +x script.sh</code></td></tr>
+                <tr><th scope="row"><code>su</code></th><td>Switch user</td><td><code>su user2</code></td></tr>
+                <tr><th scope="row"><code>sudo</code></th><td>Run as administrator (root)</td><td><code>sudo apt update</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 id="processes-services-and-automation">Processes, services and automation</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>ps</code></th><td>List processes</td><td><code>ps aux</code></td></tr>
+                <tr><th scope="row"><code>top</code></th><td>Live process overview</td><td><code>top</code></td></tr>
+                <tr><th scope="row"><code>kill</code></th><td>Stop a process</td><td><code>kill 1234</code></td></tr>
+                <tr><th scope="row"><code>systemctl</code></th><td>Manage services</td><td><code>systemctl status ssh</code></td></tr>
+                <tr><th scope="row"><code>fg</code> / <code>bg</code></th><td>Bring job to foreground / background</td><td><code>fg</code></td></tr>
+                <tr><th scope="row"><code>crontab -e</code></th><td>Schedule tasks (cron)</td><td><code>crontab -e</code></td></tr>
+                <tr><th scope="row"><code>apt</code></th><td>Install software</td><td><code>sudo apt install nmap</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 id="remote-access-and-file-transfer">Remote access and file transfer</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>ssh</code></th><td>Log in remotely (encrypted)</td><td><code>ssh user@10.10.10.10</code></td></tr>
+                <tr><th scope="row"><code>scp</code></th><td>Copy files over SSH</td><td><code>scp file.txt user@10.10.10.10:/tmp</code></td></tr>
+                <tr><th scope="row"><code>wget</code></th><td>Download a file</td><td><code>wget http://10.10.10.10/file.txt</code></td></tr>
+                <tr><th scope="row"><code>python3 -m http.server</code></th><td>Start a simple web server to share files</td><td><code>python3 -m http.server 8000</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 id="important-directories">Important directories</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Directory</th><th scope="col">Contents</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>/etc</code></th><td>Configuration files</td></tr>
+                <tr><th scope="row"><code>/var/log</code></th><td>Logs (e.g. <code>auth.log</code> for logins, web server logs)</td></tr>
+                <tr><th scope="row"><code>/root</code></th><td>Home directory of root</td></tr>
+                <tr><th scope="row"><code>/tmp</code></th><td>Temporary files (often used by attackers)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 id="shell-scripting-basics">Shell scripting basics</h4>
+          <pre><code>#!/bin/bash
+read -p "Name: " name
+for i in 1 2 3; do
+  echo "Hello $name ($i)"
+done
+if [ "$name" = "admin" ]; then
+  echo "Welcome, admin"
+fi
+</code></pre>
+          <p>Run with: <code>chmod +x script.sh</code> and then <code>./script.sh</code>.</p>
+          <h3 id="windows-tools-win-r">7.2 Windows tools (Win + R)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Type</th><th scope="col">Opens</th><th scope="col">Used for</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>eventvwr</code></th><td>Event Viewer</td><td>Logins, errors, security events</td></tr>
+                <tr><th scope="row"><code>compmgmt.msc</code></th><td>Computer Management</td><td>Users, disks, services, logs in one place</td></tr>
+                <tr><th scope="row"><code>services.msc</code></th><td>Services</td><td>Which services run or start automatically</td></tr>
+                <tr><th scope="row"><code>taskmgr</code></th><td>Task Manager</td><td>Processes and startup programs</td></tr>
+                <tr><th scope="row"><code>resmon</code></th><td>Resource Monitor</td><td>Which process uses network, disk or CPU</td></tr>
+                <tr><th scope="row"><code>msconfig</code></th><td>System Configuration</td><td>Boot options and services</td></tr>
+                <tr><th scope="row"><code>msinfo32</code></th><td>System Information</td><td>Hardware, software and drivers</td></tr>
+                <tr><th scope="row"><code>regedit</code></th><td>Registry Editor</td><td>Settings; malware often adds startup keys here</td></tr>
+                <tr><th scope="row"><code>lusrmgr.msc</code></th><td>Local Users and Groups</td><td>Who has an account and who is admin</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 id="windows-cmd">7.3 Windows CMD</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>hostname</code></th><td>Computer name</td><td><code>hostname</code></td></tr>
+                <tr><th scope="row"><code>whoami</code></th><td>Current user</td><td><code>whoami /groups</code></td></tr>
+                <tr><th scope="row"><code>ver</code> / <code>systeminfo</code></th><td>Windows version and system details</td><td><code>systeminfo</code></td></tr>
+                <tr><th scope="row"><code>ipconfig</code></th><td>IP and network settings</td><td><code>ipconfig /all</code></td></tr>
+                <tr><th scope="row"><code>ping</code></th><td>Is a host reachable?</td><td><code>ping 8.8.8.8</code></td></tr>
+                <tr><th scope="row"><code>tracert</code></th><td>Route to a host</td><td><code>tracert google.com</code></td></tr>
+                <tr><th scope="row"><code>nslookup</code></th><td>DNS lookup</td><td><code>nslookup dannyevers.xyz</code></td></tr>
+                <tr><th scope="row"><code>netstat</code></th><td>Open connections and ports</td><td><code>netstat -abon</code> (with program and PID, needs admin)</td></tr>
+                <tr><th scope="row"><code>tasklist</code></th><td>Running processes</td><td><code>tasklist</code></td></tr>
+                <tr><th scope="row"><code>taskkill</code></th><td>Stop a process</td><td><code>taskkill /PID 1234 /F</code></td></tr>
+                <tr><th scope="row"><code>dir</code></th><td>List files</td><td><code>dir /a</code> (incl. hidden)</td></tr>
+                <tr><th scope="row"><code>cd</code></th><td>Change directory</td><td><code>cd C:\Windows\System32</code></td></tr>
+                <tr><th scope="row"><code>type</code></th><td>Show file contents</td><td><code>type log.txt</code></td></tr>
+                <tr><th scope="row"><code>copy</code> / <code>move</code> / <code>del</code></th><td>Copy, move, delete</td><td><code>copy a.txt b.txt</code></td></tr>
+                <tr><th scope="row"><code>mkdir</code></th><td>Create directory</td><td><code>mkdir test</code></td></tr>
+                <tr><th scope="row"><code>shutdown</code></th><td>Shut down / restart / abort</td><td><code>/s</code> shut down, <code>/r</code> restart, <code>/a</code> abort</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Stop a suspicious connection:</strong> find the PID with <code>netstat -abon</code>, then stop it with <code>taskkill /PID &lt;number&gt; /F</code>.</p>
+          <h3 id="powershell-2">7.4 PowerShell</h3>
+          <p>PowerShell works with <strong>objects</strong>, so you can filter, sort and select output with the pipe (<code>|</code>). Cmdlets follow the <strong>Verb-Noun</strong> pattern (<code>Get-</code>, <code>Set-</code>, <code>Start-</code>, <code>Stop-</code>, <code>Remove-</code>).</p>
+          <h4 id="basics">Basics</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Cmdlet</th><th scope="col">What it does</th><th scope="col">Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>Get-Help</code></th><td>Help for a cmdlet</td><td><code>Get-Help Get-Process -Examples</code></td></tr>
+                <tr><th scope="row"><code>Get-Command</code></th><td>Find cmdlets</td><td><code>Get-Command *service*</code></td></tr>
+                <tr><th scope="row"><code>Get-Alias</code></th><td>Show short names</td><td><code>dir</code> and <code>ls</code> are aliases of <code>Get-ChildItem</code></td></tr>
+                <tr><th scope="row"><code>Get-ChildItem</code></th><td>List files</td><td><code>Get-ChildItem -Force</code></td></tr>
+                <tr><th scope="row"><code>Get-Content</code></th><td>Read a file</td><td><code>Get-Content log.txt</code></td></tr>
+                <tr><th scope="row"><code>Set-Location</code></th><td>Change directory</td><td><code>Set-Location C:\Temp</code></td></tr>
+                <tr><th scope="row"><code>Get-Process</code></th><td>Running processes</td><td><code>Get-Process</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 id="filtering-and-sorting">Filtering and sorting</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Cmdlet</th><th scope="col">What it does</th><th scope="col">Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>Where-Object</code></th><td>Filter</td><td><code>Get-Service | Where-Object {$_.Status -eq "Running"}</code></td></tr>
+                <tr><th scope="row"><code>Sort-Object</code></th><td>Sort</td><td><code>Get-Process | Sort-Object CPU -Descending</code></td></tr>
+                <tr><th scope="row"><code>Select-Object</code></th><td>Pick columns or first items</td><td><code>Get-Process | Select-Object -First 5</code></td></tr>
+                <tr><th scope="row"><code>Select-String</code></th><td>Search text (like grep)</td><td><code>Select-String -Path *.txt -Pattern "password"</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Comparison operators: <code>-eq</code> equal, <code>-ne</code> not equal, <code>-gt</code> greater than, <code>-lt</code> less than, <code>-like</code> wildcard (<code>*</code>).</p>
+          <h4 id="security-cmdlets">Security cmdlets</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Cmdlet</th><th scope="col">Used for</th><th scope="col">Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>Get-Service</code></th><td>Which services are running</td><td><code>Get-Service | Where-Object Status -eq Running</code></td></tr>
+                <tr><th scope="row"><code>Get-NetTCPConnection</code></th><td>Open connections (like netstat)</td><td><code>Get-NetTCPConnection -State Established</code></td></tr>
+                <tr><th scope="row"><code>Get-FileHash</code></th><td>File hash, to check on VirusTotal</td><td><code>Get-FileHash file.exe</code></td></tr>
+                <tr><th scope="row"><code>Get-LocalUser</code></th><td>Local users</td><td><code>Get-LocalUser</code></td></tr>
+                <tr><th scope="row"><code>Invoke-Command</code></th><td>Run a command on another computer</td><td><code>Invoke-Command -ComputerName PC01 -ScriptBlock {hostname}</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 id="active-directory-2">7.5 Active Directory</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Command</th><th scope="col">What it does</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>gpupdate /force</code></th><td>Re-apply all Group Policies immediately</td></tr>
+                <tr><th scope="row"><code>gpresult /r</code></th><td>Show which GPOs apply to your user and computer</td></tr>
+                <tr><th scope="row"><code>whoami /groups</code></th><td>Show your group memberships</td></tr>
+                <tr><th scope="row"><code>dsa.msc</code></th><td>Open Active Directory Users and Computers (on the DC)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Key concepts: Domain Controller (handles logins), OUs (organise objects, GPOs link here; the default Users/Computers containers are not OUs), groups (permissions go to groups, not people; Domain Admins = most powerful), GPOs (shared via <code>SYSVOL</code>), delegation (rights on one OU), Kerberos (default, TGT + service tickets) and NTLM (older, weaker).</p>
+          <h3 id="windows-event-ids-for-soc-work">7.6 Windows Event IDs for SOC work</h3>
+          <p>Found in Event Viewer under <em>Windows Logs &gt; Security</em> unless noted.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Event ID</th><th scope="col">Meaning</th><th scope="col">Why it matters</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">4624</th><td>Successful logon</td><td>Logons at odd times or from unknown places</td></tr>
+                <tr><th scope="row">4625</th><td>Failed logon</td><td>Many in a row = possible brute force</td></tr>
+                <tr><th scope="row">4634</th><td>Logoff</td><td>Pairs with 4624</td></tr>
+                <tr><th scope="row">4672</th><td>Special privileges assigned</td><td>Someone logged on with admin rights</td></tr>
+                <tr><th scope="row">4688</th><td>New process created</td><td>Suspicious programs or PowerShell use</td></tr>
+                <tr><th scope="row">4720</th><td>User account created</td><td>An attacker may create their own account</td></tr>
+                <tr><th scope="row">4728</th><td>Member added to security group</td><td>Extra alarm for Domain Admins</td></tr>
+                <tr><th scope="row">4740</th><td>Account locked out</td><td>Often follows many 4625s</td></tr>
+                <tr><th scope="row">1102</th><td>Audit log cleared</td><td>Someone may be covering their tracks</td></tr>
+                <tr><th scope="row">7045</th><td>New service installed (System log)</td><td>Malware often installs as a service</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 id="networking-2">7.7 Networking</h3>
+          <h4 id="commands">Commands</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>ping</code></th><td>Test reachability (ICMP)</td><td><code>ping 10.10.10.10</code></td></tr>
+                <tr><th scope="row"><code>traceroute</code> / <code>tracert</code></th><td>Show the route</td><td><code>traceroute google.com</code></td></tr>
+                <tr><th scope="row"><code>nslookup</code> / <code>dig</code></th><td>DNS lookup</td><td><code>dig dannyevers.xyz MX</code></td></tr>
+                <tr><th scope="row"><code>whois</code></th><td>Domain registration details</td><td><code>whois dannyevers.xyz</code></td></tr>
+                <tr><th scope="row"><code>telnet</code> / <code>nc</code></th><td>Talk to a service by hand</td><td><code>nc 10.10.10.10 80</code></td></tr>
+                <tr><th scope="row"><code>ip a</code> / <code>ipconfig</code></th><td>Show IP address</td><td><code>ip a</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 id="common-ports">Common ports</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Port</th><th scope="col">Protocol</th><th scope="col">Encrypted?</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">21</th><td>FTP</td><td>No</td></tr>
+                <tr><th scope="row">22</th><td>SSH</td><td>Yes</td></tr>
+                <tr><th scope="row">23</th><td>Telnet</td><td>No</td></tr>
+                <tr><th scope="row">25</th><td>SMTP</td><td>No</td></tr>
+                <tr><th scope="row">53</th><td>DNS</td><td>No</td></tr>
+                <tr><th scope="row">80</th><td>HTTP</td><td>No</td></tr>
+                <tr><th scope="row">110</th><td>POP3</td><td>No</td></tr>
+                <tr><th scope="row">143</th><td>IMAP</td><td>No</td></tr>
+                <tr><th scope="row">443</th><td>HTTPS</td><td>Yes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Private IP ranges: <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>.</p>
+          <h3 id="cmd-vs-powershell-vs-linux">7.8 CMD vs PowerShell vs Linux</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Task</th><th scope="col">CMD</th><th scope="col">PowerShell</th><th scope="col">Linux</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Help</th><td><code>command /?</code></td><td><code>Get-Help</code></td><td><code>man</code></td></tr>
+                <tr><th scope="row">List files</th><td><code>dir</code></td><td><code>Get-ChildItem</code></td><td><code>ls</code></td></tr>
+                <tr><th scope="row">Read file</th><td><code>type</code></td><td><code>Get-Content</code></td><td><code>cat</code></td></tr>
+                <tr><th scope="row">Change directory</th><td><code>cd</code></td><td><code>Set-Location</code></td><td><code>cd</code></td></tr>
+                <tr><th scope="row">Current directory</th><td><code>cd</code></td><td><code>Get-Location</code></td><td><code>pwd</code></td></tr>
+                <tr><th scope="row">Search text</th><td><code>findstr</code></td><td><code>Select-String</code></td><td><code>grep</code></td></tr>
+                <tr><th scope="row">Processes</th><td><code>tasklist</code></td><td><code>Get-Process</code></td><td><code>ps</code></td></tr>
+                <tr><th scope="row">Stop process</th><td><code>taskkill</code></td><td><code>Stop-Process</code></td><td><code>kill</code></td></tr>
+                <tr><th scope="row">Network settings</th><td><code>ipconfig</code></td><td><code>Get-NetIPAddress</code></td><td><code>ip a</code></td></tr>
+                <tr><th scope="row">Connections</th><td><code>netstat</code></td><td><code>Get-NetTCPConnection</code></td><td><code>ss</code> / <code>netstat</code></td></tr>
+                <tr><th scope="row">Who am I</th><td><code>whoami</code></td><td><code>whoami</code></td><td><code>whoami</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="sec1-exam">
+          <h2>8. Preparing for the SEC1 exam</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Item</th><th scope="col">Details</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Format</th><td>Fully hands-on, no multiple choice</td></tr>
+                <tr><th scope="row">Structure</th><td>7 sections across Red Team, Blue Team and Purple Team</td></tr>
+                <tr><th scope="row">Setup</th><td>An analyst VM with artifacts; scenario-based tasks and technical questions about what you find</td></tr>
+                <tr><th scope="row">Topics</th><td>Basic offensive and defensive security; investigation via SIEM, artifacts and compromised machines</td></tr>
+                <tr><th scope="row">Time</th><td>24-hour window, at your own pace</td></tr>
+                <tr><th scope="row">Retake</th><td>One free retake after a cool-down period; you get feedback per section</td></tr>
+                <tr><th scope="row">Validity</th><td>3 years</td></tr>
+                <tr><th scope="row">Scoring</th><td>The total score counts across all sections, so one weaker topic doesn't fail you on its own</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>What's allowed:</strong> TryHackMe says you may use the resources available to you – your own notes, old rooms and search engines.</p>
+          <p><strong>Not allowed:</strong> sharing exam questions or answers, or getting help from another person. Cheating leads to a ban.</p>
+          <p>I won't use AI chatbots during the exam: the rules don't mention them explicitly, and the exam should show what <em>I</em> can do.</p>
+          <p><strong>My preparation plan:</strong></p>
+          <ul>
+            <li>Redo the Windows rooms once more – the second time is easier.</li>
+            <li>Use a well-organised cheat sheet (see section 7), sorted by topic so I can find things fast.</li>
+            <li>Focus on <em>where to look</em>: logs, processes, network connections, files.</li>
+            <li>Plan the exam on a good day, start in the morning and take real breaks.</li>
+          </ul>
+          <h3 id="learning-tips">Learning tips</h3>
+          <ul>
+            <li>Forgetting is normal. In security everyone looks things up; know that something exists and where to find it.</li>
+            <li>Topics come back: Windows, networking and Linux return throughout SOC Level 1.</li>
+            <li>Write 3–5 keywords per room in your own words and review them once a week.</li>
+            <li>Practise on your own PC: open Event Viewer, Task Manager, Services and PowerShell and look around.</li>
+            <li>Do one task per evening if a room is hard; watch a walkthrough only after trying yourself.</li>
+            <li>Explain a topic to someone else – if you can explain it simply, you understand it.</li>
+          </ul>
+        </section>
+
+        <section id="home-lab">
+          <h2>9. Home lab plan</h2>
+          <p>Not needed for Cyber Security 101 (TryHackMe runs everything in the browser), but a good next step and nice portfolio material.</p>
+          <h3 id="setup">Setup</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Part</th><th scope="col">What</th><th scope="col">Notes</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Host</th><td>My own laptop with <strong>VirtualBox</strong> (free)</td><td>Preferably 16 GB RAM or more</td></tr>
+                <tr><th scope="row">Network</th><td>Internal VirtualBox network</td><td>Isolated from my real network and Wi-Fi</td></tr>
+                <tr><th scope="row">Domain Controller</th><td><strong>Windows Server evaluation</strong> (free, 180 days)</td><td>Runs AD and DNS</td></tr>
+                <tr><th scope="row">Workstation</th><td><strong>Windows 11 Enterprise evaluation</strong> (free, 90 days) or a second Windows Server</td><td>Joined to the domain</td></tr>
+                <tr><th scope="row">Monitoring (later)</th><td><strong>Wazuh</strong> or <strong>Splunk</strong> (free version)</td><td>Collects logs from both machines to practise detection</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 id="first-steps">First steps</h3>
+          <ol>
+            <li>Install VirtualBox.</li>
+            <li>Download the Windows Server evaluation from Microsoft.</li>
+            <li>Promote it to Domain Controller and add users, groups and OUs.</li>
+            <li>Add a workstation and log in with a domain user.</li>
+            <li>Later: add Wazuh or Splunk and generate events to detect.</li>
+          </ol>
+          <h3 id="keeping-the-evaluation-running">Keeping the evaluation running</h3>
+          <ul>
+            <li>Check the status with <code>slmgr /dlv</code> (shows expiry date and <em>Remaining Windows rearm count</em>).</li>
+            <li>Extend with <code>slmgr /rearm</code> and restart. Microsoft Q&amp;A states this can be done up to 6 times for Windows Server (about 3 years); some sources say fewer, so check your own count.</li>
+            <li>Or simply reinstall – Microsoft allows reinstalling the evaluation as often as needed.</li>
+            <li>Use <strong>VirtualBox snapshots</strong> to roll back when something breaks.</li>
+          </ul>
+          <h3 id="important">Important</h3>
+          <p>Don't build the lab on a work laptop without permission: it can break IT policy and trigger security alerts.</p>
+        </section>
+
+        <section id="career-direction">
+          <h2>10. Career direction: SOC or OT</h2>
+          <h3 id="what-a-soc-analyst-does">What a SOC analyst does</h3>
+          <p>Entry-level jobs are SOC Analyst (Tier 1 / L1), Junior Security Analyst or security monitoring roles. You review alerts, decide whether something is really dangerous and escalate serious cases. Many SOCs work 24/7 in shifts, especially MSSPs (companies that do security for clients). Internal security teams at regular organisations (insurers, municipalities, hospitals, universities) often work office hours.</p>
+          <h3 id="what-ot-is">What OT is</h3>
+          <p><strong>OT (Operational Technology)</strong> is technology that controls physical things, as opposed to IT, which handles information.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">IT</th><th scope="col">OT</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Email, files, websites, laptops</th><td>Building management systems (BMS), HVAC, lighting</td></tr>
+                <tr><th scope="row">An attack means data loss</th><td>An attack can have physical effects: heating off, doors open, power outage</td></tr>
+                <tr><th scope="row">Systems updated regularly</th><td>Systems often old and never designed with security in mind</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Examples from my own field (electrical engineering and BIM): building management systems, access control, switchgear and energy meters, PLCs controlling pumps, lifts or solar panels, and grid control at network operators.</p>
+          <h3 id="why-my-background-fits">Why my background fits</h3>
+          <p>I work as a BIM engineer in electrical engineering. Many security people understand IT but not how an electrical installation works – I have the opposite, and that combination is rare. Possible directions later:</p>
+          <ul>
+            <li><strong>Network operators</strong> that run OT SOCs for the electricity grid</li>
+            <li><strong>Installers and system integrators</strong> that deliver smart buildings with security built in</li>
+            <li><strong>Specialised OT security consultancies</strong></li>
+            <li><strong>Security-minded BIM</strong>: BIM models of hospitals, government buildings and data centres contain sensitive information; the standard <strong>ISO 19650-5</strong> covers security-minded information management</li>
+          </ul>
+          <p><strong>Decision for now:</strong> SOC Level 1 is useful for both routes, so I don't need to choose yet.</p>
+          <h3 id="certifications-in-the-netherlands">Certifications in the Netherlands</h3>
+          <ul>
+            <li><strong>CompTIA Security+</strong> is useful but less important than in the US. In Dutch vacancies it usually appears as a <em>pré</em> (nice to have), next to Microsoft certifications.</li>
+            <li><strong>Microsoft SC-200</strong> is often asked for, because many Dutch companies use the Microsoft security stack (Defender, Sentinel, KQL).</li>
+            <li><strong>BTL1 (Blue Team Level 1)</strong> and <strong>TryHackMe SAL1</strong> are hands-on certifications that match SOC work.</li>
+            <li><strong>IEC 62443</strong> becomes relevant if I move towards OT security.</li>
+          </ul>
+          <p>My order: finish TryHackMe first, then Security+ or SC-200 if I continue on the SOC route.</p>
+        </section>
+
         <section id="key-takeaways">
           <h2>Key takeaways so far</h2>
           <ul>
@@ -733,14 +1368,25 @@ Host: example.com
             My route follows the TryHackMe roadmap towards the Security Analyst
             career track:
           </p>
-          <ol>
-            <li><s>Pre Security (SEC0)</s> ✅</li>
-            <li>
-              <strong>Cyber Security 101 (SEC1)</strong>: in progress, this
-              write-up grows with each module
-            </li>
-            <li><strong>SOC Level 1 (SAL1)</strong>: up next</li>
-          </ol>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Step</th><th scope="col">Status</th><th scope="col">Notes</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Pre Security (SEC0)</th><td>Completed – December 2026</td><td>Computer, OS, software, networking and web fundamentals</td></tr>
+                <tr><th scope="row">Cyber Security 101 (SEC1)</th><td>In progress</td><td>Windows, AD, command line and networking rooms done</td></tr>
+                <tr><th scope="row">SOC Level 1 (SAL1)</th><td>Next</td><td>The core blue team path (SIEM, logs, phishing, incident response)</td></tr>
+                <tr><th scope="row">SOC Level 2</th><td>Later</td><td>Detection engineering, threat hunting, malware analysis</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Time estimate:</strong> SOC Level 1 is roughly 65 hours across 14 modules. At 5–10 hours a week that is two to three months. A realistic total for the whole route is around six months, studying next to other commitments.</p>
+          <p><strong>Free practice next to TryHackMe:</strong></p>
+          <ul>
+            <li><strong>LetsDefend</strong> – a simulated SOC where you triage alerts</li>
+            <li><strong>CyberDefenders</strong> and <strong>Blue Team Labs Online</strong> – realistic investigations (PCAPs, memory dumps, logs)</li>
+          </ul>
         </section>
 
         <footer class="article-footer">
