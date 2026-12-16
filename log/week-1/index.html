@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 1 ⋅ Conditionals | Danny Evers</title>
+    <meta
+      name="description"
+      content="Week 1 of my learning log: conditionals in Harvard's CS50P. if, elif, else, and and or, match, and checking model data against rules."
+    />
+    <link rel="canonical" href="https://dannyevers.xyz/log/week-1/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Danny Evers" />
+    <meta property="og:title" content="Week 1 ⋅ Conditionals" />
+    <meta property="og:url" content="https://dannyevers.xyz/log/week-1/" />
+    <meta property="article:published_time" content="2026-12-14" />
+    <meta property="og:image" content="https://dannyevers.xyz/public/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Danny Evers · BIM &amp; automation: BIM MEP engineer, learning to build software for BIM."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Danny Evers · Learning log" href="/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/public/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/public/favicon-192x192.png" />
+    <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Danny Evers</a>
+      <span aria-hidden="true">/</span>
+      <a href="/#learning-log">Learning log</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Week 1</span>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <article>
+        <p class="eyebrow">Learning log · <time datetime="2026-12-14">14 December 2026</time></p>
+        <h1>Week 1 ⋅ Conditionals</h1>
+        <ul class="tags" aria-label="Tags">
+          <li>programming</li>
+          <li>cs50</li>
+          <li>python</li>
+          <li>learning-log</li>
+        </ul>
+
+        <p><code>if</code>. <code>elif</code>. <code>else</code>. <code>or</code>. <code>and</code>. <code>bool</code>. <code>match</code>.</p>
+        <p>After week 0, where programs simply ran from top to bottom, week 1 was about making choices: letting a program do different things depending on the input.</p>
+        <h2>What I learned</h2>
+        <ul>
+          <li><strong><code>if</code>, <code>elif</code>, <code>else</code></strong>: Python checks the conditions from top to bottom and runs only the <em>first</em> block that's true. The colon and the indentation decide what belongs to which block.</li>
+          <li><strong>Comparisons</strong>: <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>. Every comparison results in a <code>bool</code>: <code>True</code> or <code>False</code>.</li>
+          <li><strong><code>and</code> and <code>or</code></strong>: combining conditions. With <code>and</code>, both must be true; with <code>or</code>, at least one.</li>
+          <li><strong><code>bool</code> in functions</strong>: a function can return a comparison directly. No <code>if</code> needed:</li>
+        </ul>
+        <pre><code class="language-python">def is_overloaded(power):
+    return power &gt; 3680</code></pre>
+        <ul>
+          <li><strong><code>match</code></strong>: a clean way to handle many separate options, with <code>|</code> for "or" and <code>case _</code> to catch everything else.</li>
+        </ul>
+        <h2>Making it my own</h2>
+        <p>To practise, I translated the concepts to my own field. For example, a quick check of whether an electrical circuit is overloaded:</p>
+        <pre><code class="language-python">power = int(input("Power in watts: "))
+
+if power &gt; 3680:
+    print("Too much for a single 16A circuit")
+elif power &gt; 2500:
+    print("Careful, almost full")
+else:
+    print("Fine")</code></pre>
+        <p>This is exactly the kind of logic my future Revit tool will need: checking model data against rules.</p>
+
+        <h2>Lecture summary</h2>
+        <p>My own summary of <a href="https://cs50.harvard.edu/python/notes/1/" target="_blank">CS50P Lecture 1<span class="visually-hidden"> (opens in new tab)</span></a>, with my own examples.</p>
+        <h3>Conditionals</h3>
+        <p>Conditionals let a program choose a path, depending on whether something is true. Python compares values with operators:</p>
+        <table>
+          <thead><tr><th>Operator</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>&lt;</code> <code>&gt;</code></td><td>less than, greater than</td></tr>
+            <tr><td><code>&lt;=</code> <code>&gt;=</code></td><td>less/greater than or equal to</td></tr>
+            <tr><td><code>==</code></td><td>equal to (one <code>=</code> assigns, two compare)</td></tr>
+            <tr><td><code>!=</code></td><td>not equal to</td></tr>
+          </tbody>
+        </table>
+        <p>Every comparison results in a <code>bool</code>: <code>True</code> or <code>False</code>.</p>
+        <h3>if, elif and else</h3>
+        <p>An <code>if</code> runs its indented block only when the condition is <code>True</code>. Writing three separate <code>if</code>s means Python asks all three questions every time, even when the first one is already true. With <code>elif</code>, Python stops at the first match, so it asks fewer questions. And when the last option is the only one left, <code>else</code> catches it without asking anything at all. The order in which a program makes these decisions is called <em>control flow</em>.</p>
+        <pre><code class="language-python">current = float(input("Current in A? "))
+
+if current &gt; 16:
+    print("Over the limit")
+elif current &gt; 13:
+    print("Close to the limit")
+else:
+    print("OK")</code></pre>
+        <p>On one computer the difference is tiny, but on a server doing billions of checks, asking fewer questions matters.</p>
+        <h3>or and and</h3>
+        <ul>
+          <li><code>or</code>: at least one condition must be true.</li>
+          <li><code>and</code>: all conditions must be true.</li>
+        </ul>
+        <p>Often there's a simpler way: <code>x &lt; y or x &gt; y</code> is just <code>x != y</code>. Asking one clear question beats asking two.</p>
+        <p>Python also lets you chain comparisons, which reads almost like maths: <code>13 &lt; current &lt;= 16</code>. And by ordering your checks from high to low, you often don't need the lower bound at all, because the earlier checks already ruled those values out.</p>
+        <h3>Modulo</h3>
+        <p>The <code>%</code> operator gives the remainder of a division. <code>10 % 2</code> is <code>0</code> (divides evenly), <code>7 % 2</code> is <code>1</code>. That makes it easy to check whether a number is even.</p>
+        <h3>A function that returns a bool</h3>
+        <p>A function can return <code>True</code> or <code>False</code>, and you can use it directly in an <code>if</code>. The lecture showed how the same function can get shorter and more readable, step by step:</p>
+        <pre><code class="language-python">def is_even(n):
+    if n % 2 == 0:
+        return True
+    else:
+        return False
+
+def is_even(n):
+    return True if n % 2 == 0 else False
+
+def is_even(n):
+    return n % 2 == 0</code></pre>
+        <p>The last one is the most <em>Pythonic</em>: the comparison is already <code>True</code> or <code>False</code>, so you can return it as it is.</p>
+        <h3>match</h3>
+        <p><code>match</code> compares one value with several <code>case</code>s and runs the first one that fits. <code>|</code> lets one case cover several values, and <code>case _</code> catches everything else, like <code>else</code>.</p>
+        <pre><code class="language-python">match component:
+    case "socket" | "double socket":
+        print("Power outlet")
+    case "switch":
+        print("Control")
+    case _:
+        print("Unknown component")</code></pre>
+        <h3>In short</h3>
+        <p>Lecture 1 was about decisions: comparisons, <code>if</code>/<code>elif</code>/<code>else</code>, combining conditions with <code>and</code> and <code>or</code>, the modulo operator, functions that return a <code>bool</code>, writing Pythonic code, and <code>match</code>.</p>
+
+        <h2>What was hard</h2>
+        <p>The puzzling was sometimes hard. Understanding <code>if</code> and <code>else</code> on their own is easy, but figuring out the right order of conditions, and which combination of <code>and</code> and <code>or</code> you actually need, took some real thinking.</p>
+        <p><strong>Tip I'll keep using:</strong> clean up user input with <code>.strip()</code> and <code>.lower()</code> <em>before</em> comparing. Most mistakes come from an extra space or a capital letter.</p>
+        <blockquote>Following CS50's rules, I don't share my solutions to the assignments. The examples above are my own.</blockquote>
+        <h2>What's next</h2>
+        <p><a href="/log/week-2/">Week 2: loops</a> (<code>while</code>, <code>for</code>), lists and dictionaries. Dictionaries are what I'll need to count components per room.</p>
+
+        <hr />
+        <p><a href="/#learning-log">← All learning log entries</a></p>
+      </article>
+    </main>
+  </body>
+</html>

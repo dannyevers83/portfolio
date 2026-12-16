@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Danny Evers · Learning log</title>
+    <link>https://dannyevers.xyz/#learning-log</link>
+    <atom:link href="https://dannyevers.xyz/feed.xml" rel="self" type="application/rss+xml" />
+    <description>A BIM MEP engineer learning to build software for BIM: what I learn, where I get stuck, and how I solve it.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Week 2 ⋅ Loops</title>
+      <link>https://dannyevers.xyz/log/week-2/</link>
+      <guid isPermaLink="true">https://dannyevers.xyz/log/week-2/</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0100</pubDate>
+      <description>Week 2 of my learning log: loops, lists and dictionaries in Harvard's CS50P.</description>
+    </item>
+    <item>
+      <title>Week 1 ⋅ Conditionals</title>
+      <link>https://dannyevers.xyz/log/week-1/</link>
+      <guid isPermaLink="true">https://dannyevers.xyz/log/week-1/</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 +0100</pubDate>
+      <description>Week 1 of my learning log: conditionals in Harvard's CS50P. if, elif, else, and and or, match, and checking model data against rules.</description>
+    </item>
+    <item>
+      <title>Week 0 ⋅ Functions and variables</title>
+      <link>https://dannyevers.xyz/log/week-0/</link>
+      <guid isPermaLink="true">https://dannyevers.xyz/log/week-0/</guid>
+      <pubDate>Mon, 14 Dec 2026 11:00:00 +0100</pubDate>
+      <description>Week 0 of my learning log: why I'm learning to code as a BIM MEP engineer, and what I learned about functions and variables in Harvard's CS50P.</description>
+    </item>
+  </channel>
+</rss>

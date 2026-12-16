@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 2 ⋅ Loops | Danny Evers</title>
+    <meta
+      name="description"
+      content="Week 2 of my learning log: loops, lists and dictionaries in Harvard's CS50P."
+    />
+    <link rel="canonical" href="https://dannyevers.xyz/log/week-2/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Danny Evers" />
+    <meta property="og:title" content="Week 2 ⋅ Loops" />
+    <meta property="og:url" content="https://dannyevers.xyz/log/week-2/" />
+    <meta property="article:published_time" content="2026-12-16" />
+    <meta property="og:image" content="https://dannyevers.xyz/public/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Danny Evers · BIM &amp; automation: BIM MEP engineer, learning to build software for BIM."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Danny Evers · Learning log" href="/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/public/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/public/favicon-192x192.png" />
+    <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Danny Evers</a>
+      <span aria-hidden="true">/</span>
+      <a href="/#learning-log">Learning log</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Week 2</span>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <article>
+        <p class="eyebrow">Learning log · <time datetime="2026-12-16">16 December 2026</time></p>
+        <h1>Week 2 ⋅ Loops</h1>
+        <ul class="tags" aria-label="Tags">
+          <li>programming</li>
+          <li>cs50</li>
+          <li>python</li>
+          <li>learning-log</li>
+        </ul>
+
+        <p><code>while</code>. <code>for</code>. <code>list</code>. <code>range</code>. <code>continue</code>. <code>break</code>. <code>len</code>. <code>dict</code>. <code>None</code>.</p>
+        <p>Week 1 taught my programs to make choices. Week 2 taught them to repeat: doing the same thing many times without writing it out over and over. Together with lists and dictionaries, this is where programming starts to feel really useful.</p>
+        <h2>What I learned</h2>
+        <ul>
+          <li><strong><code>while</code></strong>: repeat as long as a condition is true. Useful when you don't know in advance how many times, for example asking for input until it's valid.</li>
+          <li><strong><code>for</code> and <code>range</code></strong>: repeat a fixed number of times, or go through every item in a collection.</li>
+          <li><strong><code>break</code> and <code>continue</code></strong>: <code>break</code> stops the loop completely, <code>continue</code> skips to the next round.</li>
+          <li><strong><code>list</code></strong>: an ordered collection of items, and <code>len()</code> to see how many there are.</li>
+          <li><strong><code>dict</code></strong>: a dictionary that links keys to values, like a room name to a count.</li>
+          <li><strong><code>None</code></strong>: Python's way of saying "nothing here (yet)".</li>
+        </ul>
+        <h2>Making it my own</h2>
+        <p>This week I finally saw the building blocks of my own Revit tool. Counting components per room is a loop plus a dictionary:</p>
+        <pre><code class="language-python">components = [
+    {"type": "socket", "room": "Kitchen"},
+    {"type": "socket", "room": "Kitchen"},
+    {"type": "switch", "room": "Hallway"},
+    {"type": "socket", "room": None},
+]
+
+counts = {}
+for component in components:
+    room = component["room"]
+    if room is None:
+        room = "No room"
+    counts[room] = counts.get(room, 0) + 1
+
+for room, count in counts.items():
+    print(f"{room}: {count}")</code></pre>
+        <p>Output:</p>
+        <pre><code>Kitchen: 2
+Hallway: 1
+No room: 1</code></pre>
+        <p>That last line, components without a room, is exactly the problem my tool needs to solve.</p>
+
+        <h2>Lecture summary</h2>
+        <p>My own summary of <a href="https://cs50.harvard.edu/python/notes/2/" target="_blank">CS50P Lecture 2<span class="visually-hidden"> (opens in new tab)</span></a>, with my own examples.</p>
+        <h3>Why loops</h3>
+        <p>Copying the same line again and again doesn't scale. What if you need it 500 times? A loop runs a block of code repeatedly. One pass through the loop is called an <em>iteration</em>.</p>
+        <h3>while</h3>
+        <p>A <code>while</code> loop keeps going as long as its condition is <code>True</code>. If nothing ever changes the condition, it runs forever (stop it with Ctrl+C). So you need a counter that changes each round. Programmers usually count from 0:</p>
+        <pre><code class="language-python">i = 0
+while i &lt; 3:
+    print("Checking circuit", i)
+    i += 1  # short for i = i + 1</code></pre>
+        <h3>for and range</h3>
+        <p>A <code>for</code> loop goes through items one by one. <code>range(n)</code> gives you the numbers 0 up to (but not including) n, so it works for 3 or for a million. If you don't need the loop variable, the convention is to call it <code>_</code>:</p>
+        <pre><code class="language-python">for _ in range(3):
+    print("Test")</code></pre>
+        <h3>Validating input with a loop</h3>
+        <p>A common Python pattern: <code>while True</code> with a <code>break</code> once the input is valid. <code>continue</code> jumps to the next iteration; <code>break</code> leaves the loop. Even better, put it in a function and <code>return</code> the valid value:</p>
+        <pre><code class="language-python">def get_height():
+    while True:
+        height = int(input("Mounting height in mm? "))
+        if height &gt; 0:
+            return height</code></pre>
+        <h3>Lists</h3>
+        <p>A list holds several values in order. You reach items by position, starting at 0, or loop over them directly:</p>
+        <pre><code class="language-python">rooms = ["Kitchen", "Hallway", "Bathroom"]
+
+for room in rooms:
+    print(room)</code></pre>
+        <h3>len</h3>
+        <p><code>len()</code> gives the number of items. Combined with <code>range</code>, you can loop over positions, for example to number items starting from 1:</p>
+        <pre><code class="language-python">for i in range(len(rooms)):
+    print(i + 1, rooms[i])</code></pre>
+        <h3>Dictionaries</h3>
+        <p>A <code>dict</code> links keys to values. Instead of keeping two lists in the same order, you link them directly:</p>
+        <pre><code class="language-python">heights = {
+    "socket": 300,
+    "switch": 1050,
+    "thermostat": 1500,
+}
+
+for component in heights:
+    print(component, heights[component], sep=": ")</code></pre>
+        <p>Looping over a dict gives you its keys; <code>heights[component]</code> looks up the value. The <code>sep</code> parameter of <code>print</code> sets what goes between the items.</p>
+        <h3>A list of dictionaries and None</h3>
+        <p>For richer data, you can make a list where each item is a dict. When a value is missing, Python uses <code>None</code>:</p>
+        <pre><code class="language-python">components = [
+    {"type": "socket", "room": "Kitchen", "height": 300},
+    {"type": "switch", "room": "Hallway", "height": 1050},
+    {"type": "socket", "room": None, "height": None},
+]
+
+for c in components:
+    print(c["type"], c["room"], c["height"], sep=", ")</code></pre>
+        <p>This is basically how a Revit schedule export looks once it's in Python, including the gaps my tool will have to find.</p>
+        <h3>Nested loops</h3>
+        <p>A loop inside a loop handles rows <em>and</em> columns. The outer loop goes through the rows, the inner loop through the items in each row. You can make it cleaner by moving the inner part into its own function:</p>
+        <pre><code class="language-python">def print_grid(rows, cols):
+    for _ in range(rows):
+        print_row(cols)
+
+def print_row(width):
+    print("■ " * width)</code></pre>
+        <h3>In short</h3>
+        <p>Lecture 2 was about repetition and collections: <code>while</code> and <code>for</code> loops, <code>range</code>, <code>break</code> and <code>continue</code>, validating input, lists, <code>len</code>, dictionaries, lists of dictionaries, <code>None</code>, and nested loops.</p>
+
+        <h2>What was hard</h2>
+        <p>Applying the new techniques took some puzzling. Knowing what a loop, a list or a dictionary does is one thing; figuring out how to combine them to solve a problem is another.</p>
+        <blockquote>Following CS50's rules, I don't share my solutions to the assignments. The examples above are my own.</blockquote>
+        <h2>What's next</h2>
+        <p>Week 3: exceptions. Handling errors properly, so a program doesn't crash on unexpected input.</p>
+
+        <hr />
+        <p><a href="/#learning-log">← All learning log entries</a></p>
+      </article>
+    </main>
+  </body>
+</html>

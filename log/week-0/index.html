@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 0 ⋅ Functions and variables | Danny Evers</title>
+    <meta
+      name="description"
+      content="Week 0 of my learning log: why I'm learning to code as a BIM MEP engineer, and what I learned about functions and variables in Harvard's CS50P."
+    />
+    <link rel="canonical" href="https://dannyevers.xyz/log/week-0/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Danny Evers" />
+    <meta property="og:title" content="Week 0 ⋅ Functions and variables" />
+    <meta property="og:url" content="https://dannyevers.xyz/log/week-0/" />
+    <meta property="article:published_time" content="2026-12-14" />
+    <meta property="og:image" content="https://dannyevers.xyz/public/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Danny Evers · BIM &amp; automation: BIM MEP engineer, learning to build software for BIM."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Danny Evers · Learning log" href="/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/public/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/public/favicon-192x192.png" />
+    <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Danny Evers</a>
+      <span aria-hidden="true">/</span>
+      <a href="/#learning-log">Learning log</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Week 0</span>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <article>
+        <p class="eyebrow">Learning log · <time datetime="2026-12-14">14 December 2026</time></p>
+        <h1>Week 0 ⋅ Functions and variables</h1>
+        <ul class="tags" aria-label="Tags">
+          <li>programming</li>
+          <li>cs50</li>
+          <li>python</li>
+          <li>learning-log</li>
+        </ul>
+
+        <p>
+          I work as a BIM MEP engineer. Every day I work
+          with Revit, models and building installations. More and more, I
+          noticed that what I enjoyed most was automating things and figuring
+          out how software works. So I've started learning to code: I want to
+          build tools that make BIM work faster and models more reliable.
+        </p>
+        <p>
+          In this learning log I keep track of what I learn, where I get stuck,
+          and how I solve it.
+        </p>
+
+        <h2>My path</h2>
+        <ol>
+          <li><strong>CS50P</strong>: Harvard's course on programming with Python</li>
+          <li>
+            <strong>CS50x</strong>: computer science fundamentals (algorithms,
+            data structures, memory, SQL, web)
+          </li>
+          <li>
+            <strong>C# and .NET</strong>: the language used by many companies,
+            and by the Revit API
+          </li>
+          <li>
+            <strong>Building tools for BIM</strong>: tools that solve real
+            problems from my field
+          </li>
+          <li>
+            <strong>Building software for BIM and engineering</strong>:
+            putting it all into practice in my work
+          </li>
+        </ol>
+        <p>The full plan is on my <a href="/#roadmap">roadmap</a>.</p>
+
+        <h2>This week in CS50P</h2>
+        <p>
+          I started CS50P, Harvard's free course on programming in Python. Week
+          0 consists of a lecture of about an hour and a half and five
+          programming assignments, which are checked automatically.
+        </p>
+        <p><strong>What I learned:</strong></p>
+        <ul>
+          <li>Using <code>print()</code> and <code>input()</code></li>
+          <li>
+            Variables and data types: text (<code>str</code>), whole numbers
+            (<code>int</code>) and decimals (<code>float</code>)
+          </li>
+          <li>
+            Editing text with methods like <code>.strip()</code>,
+            <code>.lower()</code> and <code>.replace()</code>
+          </li>
+          <li>f-strings to put variables neatly into text</li>
+          <li>
+            Writing my own functions with <code>def</code> and
+            <code>return</code>, and the <code>main()</code> pattern
+          </li>
+        </ul>
+        <p><strong>What was hard:</strong></p>
+        <p>
+          The automatic checker (<code>check50</code>) looks at every single
+          character. One extra space or period, and the assignment fails. It
+          forces you to read very carefully what's being asked. That's actually
+          exactly what you need to do when writing software.
+        </p>
+        <p>
+          <strong>Result:</strong> watched the lecture and submitted all five
+          assignments in one evening (and a bit of the night).
+        </p>
+        <h2>Lecture summary</h2>
+        <p>My own summary of <a href="https://cs50.harvard.edu/python/notes/0/" target="_blank">CS50P Lecture 0<span class="visually-hidden"> (opens in new tab)</span></a>, with my own examples.</p>
+        <h3>Writing and running code</h3>
+        <p>You write Python in a text editor (VS Code) and run it in the terminal with <code>python file.py</code>. Python translates your text into something the computer can execute. The classic first program is one line: printing "hello, world".</p>
+        <h3>Functions and arguments</h3>
+        <p>A function is an action Python already knows how to do, like <code>print()</code> or <code>input()</code>. What you put between the parentheses is an argument. Some functions take several arguments, separated by commas.</p>
+        <h3>Bugs</h3>
+        <p>Mistakes are part of the process. Forget a closing parenthesis and Python shows an error. The message often points you to the problem, though not always clearly.</p>
+        <h3>Variables</h3>
+        <p>A variable is a container for a value. The <code>=</code> sign doesn't mean "equals"; it means "put what's on the right into what's on the left":</p>
+        <pre><code class="language-python">room = input("Room name? ")</code></pre>
+        <h3>Comments and pseudocode</h3>
+        <p>Lines starting with <code>#</code> are notes for yourself and others. Pseudocode is writing out your plan as comments first, then filling in the code. It's a handy to-do list when you don't know how to start yet.</p>
+        <h3>Strings</h3>
+        <p>A string (<code>str</code>) is text. Useful things I learned:</p>
+        <ul>
+          <li><code>print()</code> adds a new line by default; you can change that with the <code>end</code> parameter.</li>
+          <li>Quotes inside a string need care: use the other type of quote, or escape them with <code>\</code>.</li>
+          <li><strong>f-strings</strong> are the cleanest way to put variables into text: <code>f"Room: {room}"</code>.</li>
+          <li>Never trust user input. <code>.strip()</code> removes spaces at the start and end, <code>.title()</code> capitalises each word, and you can chain them: <code>input().strip().title()</code>.</li>
+        </ul>
+        <h3>Integers and floats</h3>
+        <ul>
+          <li><code>int</code> is a whole number, <code>float</code> a number with decimals.</li>
+          <li>Input always arrives as text. Adding <code>"1"</code> and <code>"2"</code> gives <code>"12"</code>, not <code>3</code>. You have to convert first with <code>int()</code> or <code>float()</code>. This is called casting.</li>
+          <li>Functions can be nested: in <code>int(input())</code> the inner function runs first.</li>
+          <li>Rounding: <code>round(x, 2)</code> or an f-string like <code>f"{x:.2f}"</code>. And <code>f"{x:,}"</code> adds thousands separators.</li>
+        </ul>
+        <h3>Readability</h3>
+        <p>There are often several ways to solve a problem. Whatever you choose, make it readable for yourself and for others.</p>
+        <h3>Your own functions</h3>
+        <p>With <code>def</code> you create your own functions. Python uses indentation to know what belongs inside the function. Functions can take parameters, with optional default values:</p>
+        <pre><code class="language-python">def label(room, prefix="Room"):
+    print(f"{prefix}: {room}")</code></pre>
+        <p>A common structure is a <code>main()</code> function that holds the program, with other functions below it, and a call to <code>main()</code> at the bottom to start everything.</p>
+        <h3>Return values</h3>
+        <p>A function can also <em>give back</em> a result with <code>return</code>, so another part of your program can use it:</p>
+        <pre><code class="language-python">def circuit_load(power, voltage=230):
+    return power / voltage
+
+print(f"{circuit_load(2300):.1f} A")  # 10.0 A</code></pre>
+        <h3>In short</h3>
+        <p>Lecture 0 covered the foundation I'll use in every program: functions, variables, strings, numbers, comments, readability, and writing my own functions with return values.</p>
+
+        <blockquote>
+          Following CS50's rules, I don't share my solutions to the assignments.
+          In this log I write about what I learn, not about the solutions.
+        </blockquote>
+
+        <h2>What's next</h2>
+        <p>
+          Next up: <a href="/log/week-1/">week 1, on conditionals</a>
+          (<code>if</code>, <code>elif</code>, <code>else</code>).
+        </p>
+        <p>
+          In the meantime, I already have an idea for my first real project,
+          straight from my own work. In Revit, rooms usually live in the linked
+          architectural model. Because of that, you can't simply count how many
+          sockets there are per room in the electrical model. I want to build a
+          tool for that. First in Python, later as a full C# add-in. More on
+          that later.
+        </p>
+
+        <hr />
+        <p><a href="/#learning-log">← All learning log entries</a></p>
+      </article>
+    </main>
+  </body>
+</html>
