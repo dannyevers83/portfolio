@@ -6,7 +6,14 @@
     <atom:link href="https://dannyevers.xyz/feed.xml" rel="self" type="application/rss+xml" />
     <description>A BIM MEP engineer learning to build software for BIM: what I learn, where I get stuck, and how I solve it.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Week 3 ⋅ Exceptions</title>
+      <link>https://dannyevers.xyz/log/week-3/</link>
+      <guid isPermaLink="true">https://dannyevers.xyz/log/week-3/</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 +0100</pubDate>
+      <description>Week 3 of my learning log: exceptions in Harvard's CS50P. try, except, else, pass, and asking again until the input is valid.</description>
+    </item>
     <item>
       <title>Week 2 ⋅ Loops</title>
       <link>https://dannyevers.xyz/log/week-2/</link>

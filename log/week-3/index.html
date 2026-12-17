@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 3 ⋅ Exceptions | Danny Evers</title>
+    <meta
+      name="description"
+      content="Week 3 of my learning log: exceptions in Harvard's CS50P."
+    />
+    <link rel="canonical" href="https://dannyevers.xyz/log/week-3/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Danny Evers" />
+    <meta property="og:title" content="Week 3 ⋅ Exceptions" />
+    <meta property="og:url" content="https://dannyevers.xyz/log/week-3/" />
+    <meta property="article:published_time" content="2026-12-17" />
+    <meta property="og:image" content="https://dannyevers.xyz/public/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Danny Evers · BIM &amp; automation: BIM MEP engineer, learning to build software for BIM."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Danny Evers · Learning log" href="/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/public/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/public/favicon-192x192.png" />
+    <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Danny Evers</a>
+      <span aria-hidden="true">/</span>
+      <a href="/#learning-log">Learning log</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Week 3</span>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <article>
+        <p class="eyebrow">Learning log · <time datetime="2026-12-17">17 December 2026</time></p>
+        <h1>Week 3 ⋅ Exceptions</h1>
+        <ul class="tags" aria-label="Tags">
+          <li>programming</li>
+          <li>cs50</li>
+          <li>python</li>
+          <li>learning-log</li>
+        </ul>
+
+        <p><code>try</code>. <code>except</code>. <code>else</code>. <code>pass</code>. <code>ValueError</code>.</p>
+        <p>Weeks 0 to 2 assumed the user would type what the program expected. Week 3 was about what happens when they don't: handling errors so a program doesn't crash on unexpected input.</p>
+        <h2>What I learned</h2>
+        <ul>
+          <li><strong>Two kinds of errors</strong>: <em>syntax errors</em> (the code itself is wrong, Python won't even start) and <em>runtime errors</em> (the code is fine, but something unexpected happens while it runs, like <code>int("abc")</code> raising a <code>ValueError</code>).</li>
+          <li><strong><code>try</code> and <code>except</code></strong>: try something that might fail, and catch a specific error instead of letting the program crash. Best practice: put only the line that can fail inside <code>try</code>.</li>
+          <li><strong><code>else</code></strong>: runs only when no error occurred, so you only use a value when it really exists.</li>
+          <li><strong>Ask again instead of giving up</strong>: combine <code>while True</code> with <code>try</code>/<code>except</code> to keep asking until the input is valid.</li>
+          <li><strong><code>pass</code></strong>: silently ignore an error and simply ask again.</li>
+        </ul>
+        <h2>Making it my own</h2>
+        <p>In BIM models, data is never perfect: parameters are missing, values are typed in different ways. So defensive code matters. A small reusable function that keeps asking until it gets a whole number:</p>
+        <pre><code class="language-python">def get_int(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            pass
+
+
+height = get_int("Mounting height in mm? ")
+power = get_int("Power in watts? ")</code></pre>
+        <p>The <code>return</code> inside the loop both ends the loop and hands back the valid value.</p>
+
+
+        <h2>Lecture summary</h2>
+        <p>My own summary of <a href="https://cs50.harvard.edu/python/notes/3/" target="_blank">CS50P Lecture 3<span class="visually-hidden"> (opens in new tab)</span></a>, with my own examples.</p>
+        <h3>Two kinds of errors</h3>
+        <ul>
+          <li><strong>Syntax errors</strong>: you typed the code wrong, like a missing quote or parenthesis. Python won't even start. The fix is in your code.</li>
+          <li><strong>Runtime errors</strong>: the code is fine, but something unexpected happens while it runs. A classic: you ask for a number and the user types "abc", or just presses Enter. <code>int("abc")</code> then raises a <code>ValueError</code>.</li>
+        </ul>
+        <p>Good programs are <em>defensive</em>: they expect users not to cooperate.</p>
+        <h3>try and except</h3>
+        <p>With <code>try</code> you attempt something that might fail; with <code>except</code> you catch a specific error and handle it, instead of letting the program crash:</p>
+        <pre><code class="language-python">try:
+    height = int(input("Mounting height in mm? "))
+except ValueError:
+    print("That's not a whole number")</code></pre>
+        <p>Best practice: put only the line(s) that can actually fail inside <code>try</code>, and catch a specific error like <code>ValueError</code>, not just everything.</p>
+        <h3>else</h3>
+        <p>If you move the code that uses the value <em>below</em> the <code>try</code> block, it crashes when the input was wrong: the variable was never created, so you get a <code>NameError</code>. The fix is <code>else</code>, which runs only when no error occurred:</p>
+        <pre><code class="language-python">try:
+    height = int(input("Mounting height in mm? "))
+except ValueError:
+    print("That's not a whole number")
+else:
+    print(f"Height: {height} mm")</code></pre>
+        <h3>Ask again instead of giving up</h3>
+        <p>Combined with last week's <code>while True</code> loop, the program keeps asking until the input is valid, instead of simply stopping:</p>
+        <pre><code class="language-python">while True:
+    try:
+        height = int(input("Mounting height in mm? "))
+    except ValueError:
+        print("That's not a whole number")
+    else:
+        break</code></pre>
+        <h3>Make it a reusable function</h3>
+        <p>Getting a valid number is something you need all the time, so it belongs in a function. A <code>return</code> inside the loop both ends the loop and hands back the value. Passing the prompt as a parameter makes the function reusable for any question:</p>
+        <pre><code class="language-python">def get_int(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            pass</code></pre>
+        <pre><code class="language-python">height = get_int("Mounting height in mm? ")
+power = get_int("Power in watts? ")</code></pre>
+        <h3>pass</h3>
+        <p><code>pass</code> means "do nothing". Here it silently ignores the error and simply asks again. Whether you show an error message or stay quiet is a design choice: sometimes the user needs to know what went wrong, sometimes re-asking is enough.</p>
+        <h3>In short</h3>
+        <p>Lecture 3 was about errors: syntax errors versus runtime errors, <code>ValueError</code>, catching errors with <code>try</code> and <code>except</code>, using <code>else</code> for the success case, looping until input is valid, wrapping it all in a reusable function, and <code>pass</code>.</p>
+        <p>This is exactly the mindset my Revit tool needs: model data is never perfect, so the program has to handle missing or invalid values without falling over.</p>
+
+        <h2>My test building</h2>
+        <p>
+          This week I also downloaded the building I'll test my own tools on:
+          <strong>Snowdon Towers</strong>, Autodesk's sample project for Revit.
+          It's split into separate linked models per discipline. I only need
+          two of them: the architectural model and the electrical model.
+          That's exactly my situation at work: the rooms live in the
+          architectural model, the sockets in the linked electrical model.
+        </p>
+        <p>
+          Autodesk made a video about how the building was made:
+          <a href="https://www.youtube.com/watch?v=gNKPZJ130G4" target="_blank"
+            >Revit 2024: The making of Snowdon Towers<span class="visually-hidden">
+              (opens in new tab)</span
+            ></a
+          >. Autodesk also explains how the sample is set up and how to link the
+          models:
+          <a
+            href="https://help.autodesk.com/view/RVT/2027/ENU/?guid=GUID-5DA26FF7-85B3-4E9D-A9F2-FADDD02D88D6"
+            target="_blank"
+            >How to Use the Sample Project<span class="visually-hidden">
+              (opens in new tab)</span
+            ></a
+          >.
+        </p>
+        <p>
+          It's an American model, so the socket symbols and units (feet and
+          inches) differ from what I use in the Netherlands. For my tool that
+          doesn't matter much: it works with the data, not the symbols.
+        </p>
+
+        <h2>What was hard</h2>
+        <p>Outdated, the last assignment of the week, was hard. There were a lot of ways the input could go wrong, and my program kept failing on different cases. What worked was fixing the errors step by step: test one input, find what breaks, fix it, and test again. Slowly, but it got there.</p>
+        <blockquote>Following CS50's rules, I don't share my solutions to the assignments. The examples above are my own.</blockquote>
+        <h2>What's next</h2>
+        <p>Week 4: libraries. Using code written by others, installing packages, and even calling APIs.</p>
+
+        <hr />
+        <p><a href="/#learning-log">← All learning log entries</a></p>
+      </article>
+    </main>
+  </body>
+</html>
