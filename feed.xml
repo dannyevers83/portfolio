@@ -6,7 +6,14 @@
     <atom:link href="https://dannyevers.xyz/feed.xml" rel="self" type="application/rss+xml" />
     <description>A BIM MEP engineer learning to build software for BIM: what I learn, where I get stuck, and how I solve it.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 21:30:00 +0100</lastBuildDate>
+    <item>
+      <title>Week 4 ⋅ Libraries</title>
+      <link>https://dannyevers.xyz/log/week-4/</link>
+      <guid isPermaLink="true">https://dannyevers.xyz/log/week-4/</guid>
+      <pubDate>Sun, 20 Dec 2026 21:30:00 +0100</pubDate>
+      <description>Week 4 of my learning log: libraries in Harvard's CS50P. Modules, pip, command-line arguments, APIs and JSON.</description>
+    </item>
     <item>
       <title>Week 3 ⋅ Exceptions</title>
       <link>https://dannyevers.xyz/log/week-3/</link>

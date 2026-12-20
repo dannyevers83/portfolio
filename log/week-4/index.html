@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 4 ⋅ Libraries | Danny Evers</title>
+    <meta
+      name="description"
+      content="Week 4 of my learning log: libraries in Harvard's CS50P."
+    />
+    <link rel="canonical" href="https://dannyevers.xyz/log/week-4/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Danny Evers" />
+    <meta property="og:title" content="Week 4 ⋅ Libraries" />
+    <meta property="og:url" content="https://dannyevers.xyz/log/week-4/" />
+    <meta property="article:published_time" content="2026-12-20" />
+    <meta property="og:image" content="https://dannyevers.xyz/public/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Danny Evers · BIM &amp; automation: BIM MEP engineer, learning to build software for BIM."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Danny Evers · Learning log" href="/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/public/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/public/favicon-192x192.png" />
+    <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Danny Evers</a>
+      <span aria-hidden="true">/</span>
+      <a href="/#learning-log">Learning log</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Week 4</span>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <article>
+        <p class="eyebrow">Learning log · <time datetime="2026-12-20">20 December 2026</time></p>
+        <h1>Week 4 ⋅ Libraries</h1>
+        <ul class="tags" aria-label="Tags">
+          <li>programming</li>
+          <li>cs50</li>
+          <li>python</li>
+          <li>learning-log</li>
+        </ul>
+
+        <p><code>import</code>. <code>random</code>. <code>statistics</code>. <code>sys.argv</code>. <code>pip</code>. <code>requests</code>.</p>
+        <p>Until now I wrote everything myself. Week 4 was about using code that others already wrote: Python's own modules, packages from the internet, and even data from APIs.</p>
+        <h2>What I learned</h2>
+        <ul>
+          <li><strong>Modules</strong>: Python comes with a lot of ready-made code, like <code>random</code> and <code>statistics</code>. You load it with <code>import</code>, or take just what you need with <code>from ... import ...</code>.</li>
+          <li><strong>Command-line arguments</strong>: with <code>sys.argv</code> a program can receive input when you start it, instead of asking with <code>input()</code>. And <code>sys.exit()</code> stops a program cleanly when something is missing.</li>
+          <li><strong>Packages and <code>pip</code></strong>: with <code>pip install</code> you can add packages that other people published. A whole world of code you don't have to write yourself.</li>
+          <li><strong>APIs</strong>: with the <code>requests</code> package a program can ask a website for data, and get it back as JSON, which Python turns into dictionaries and lists.</li>
+          <li><strong>Your own library</strong>: any Python file can be a module. With <code>if __name__ == "__main__":</code> a file runs its <code>main()</code> only when you start it directly, not when another file imports it.</li>
+        </ul>
+        <h2>Making it my own</h2>
+        <p>A small example with the <code>statistics</code> module, the kind of check I could imagine for BIM data: the spread of mounting heights in a list.</p>
+        <pre><code class="language-python">import statistics
+
+
+def main():
+    heights = [300, 300, 1050, 1050, 1050, 1200]
+    print(f"Average: {statistics.mean(heights):.0f} mm")
+    print(f"Most common: {statistics.mode(heights)} mm")
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+        <p>Because of the last two lines, I can later import this file in another program without it printing anything by itself.</p>
+
+
+        <h2>Lecture summary</h2>
+        <p>My own summary of <a href="https://cs50.harvard.edu/python/notes/4/" target="_blank">CS50P Lecture 4<span class="visually-hidden"> (opens in new tab)</span></a>, with my own examples.</p>
+        <h3>Libraries</h3>
+        <p>A library (or module) is code written by someone else, or by you, that you can reuse instead of reinventing it. You load it with <code>import</code>:</p>
+        <pre><code class="language-python">import random
+
+print(random.choice(["socket", "switch", "light"]))</code></pre>
+        <p>With <code>from ... import ...</code> you load only what you need, and can drop the module name:</p>
+        <pre><code class="language-python">from random import choice</code></pre>
+        <p>The built-in <code>random</code> module can pick an item (<code>choice</code>), pick a number in a range (<code>randint</code>) and shuffle a list in place (<code>shuffle</code>). Note that <code>shuffle</code> changes the list itself and returns nothing.</p>
+        <h3>statistics</h3>
+        <p>Another built-in module, for calculations on lists of numbers:</p>
+        <pre><code class="language-python">import statistics
+
+loads = [1800, 2300, 950, 3100]
+print(statistics.mean(loads))  # average load in watts</code></pre>
+        <h3>Command-line arguments</h3>
+        <p>Instead of asking with <code>input()</code>, a program can take values straight from the command line. They end up in the list <code>sys.argv</code>. Position 0 is always the program's own name, so the first real argument is at position 1:</p>
+        <pre><code>python count.py export.csv</code></pre>
+        <pre><code class="language-python">import sys
+
+if len(sys.argv) &lt; 2:
+    sys.exit("Usage: python count.py FILE")
+elif len(sys.argv) &gt; 2:
+    sys.exit("Too many arguments")
+
+print("Reading", sys.argv[1])</code></pre>
+        <p>Checking <code>len(sys.argv)</code> first, and stopping with <code>sys.exit()</code> and a clear message, keeps the error handling separate from the rest of the program. Without it, a missing argument gives an <code>IndexError</code>.</p>
+        <h3>Slices</h3>
+        <p>A slice takes part of a list. <code>sys.argv[1:]</code> means "from position 1 to the end", so you can loop over all arguments while skipping the program's name:</p>
+        <pre><code class="language-python">for file in sys.argv[1:]:
+    print("Reading", file)</code></pre>
+        <h3>Packages</h3>
+        <p>Packages are third-party libraries, published on <a href="https://pypi.org/" target="_blank">PyPI<span class="visually-hidden"> (opens in new tab)</span></a>. You install them with <code>pip</code>:</p>
+        <pre><code>pip install openpyxl</code></pre>
+        <p>The lecture's fun example was <code>cowsay</code>, which prints a cow saying whatever you pass it. Silly, but it shows how quickly you can use someone else's code once it's installed.</p>
+        <p>That's one I'll need myself: <code>openpyxl</code> reads and writes Excel files, perfect for reports from my Revit tool.</p>
+        <h3>APIs</h3>
+        <p>An API (application programming interface) lets your program talk to someone else's software. Many web APIs answer in <strong>JSON</strong>, a text format for data that Python turns into dictionaries and lists. With the <code>requests</code> package, your program can call an API like a browser would:</p>
+        <pre><code class="language-python">import requests
+
+response = requests.get("https://example.com/api/projects")
+data = response.json()
+
+for project in data["results"]:
+    print(project["name"])</code></pre>
+        <p><code>json.dumps(data, indent=2)</code> prints JSON in a readable way, which helps you figure out where the data you need is. This is the same idea as the web API I want to build later: my Revit tool sending its results to my own server.</p>
+        <h3>Your own library</h3>
+        <p>Any <code>.py</code> file with functions can be a module. Put reusable functions in one file, and import them elsewhere:</p>
+        <pre><code class="language-python"># e_tools.py
+def circuit_load(power, voltage=230):
+    return power / voltage</code></pre>
+        <pre><code class="language-python"># check.py
+from e_tools import circuit_load
+
+print(f"{circuit_load(2300):.1f} A")</code></pre>
+        <p>One catch: importing a file runs all of its code. If <code>e_tools.py</code> also has a <code>main()</code> to test itself, guard it with <code>__name__</code>, so it only runs when you start that file directly, not when another file imports it:</p>
+        <pre><code class="language-python">if __name__ == "__main__":
+    main()</code></pre>
+        <h3>In short</h3>
+        <p>Lecture 4 was about using code beyond your own: built-in libraries like <code>random</code> and <code>statistics</code>, command-line arguments with <code>sys.argv</code> and <code>sys.exit</code>, slices, installing packages with <code>pip</code>, calling APIs with <code>requests</code> and JSON, and making your own module with <code>__name__</code> as a guard.</p>
+
+        <h2>What was hard</h2>
+        <p>One assignment got me completely stuck. Every time I changed something, check50 went from one red line to all red. I was close to giving up for the day. Instead I took a break, spent the afternoon with my family, and came back to it in the evening. Then it worked. Lesson learned: sometimes the best debugging step is stepping away.</p>
+        <blockquote>Following CS50's rules, I don't share my solutions to the assignments. The example above is my own.</blockquote>
+        <h2>What's next</h2>
+        <p>Week 5: unit tests. Writing code that checks whether my other code works, with <code>pytest</code>.</p>
+
+        <hr />
+        <p><a href="/#learning-log">← All learning log entries</a></p>
+      </article>
+    </main>
+  </body>
+</html>
