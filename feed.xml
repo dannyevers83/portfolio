@@ -6,7 +6,14 @@
     <atom:link href="https://dannyevers.xyz/feed.xml" rel="self" type="application/rss+xml" />
     <description>A BIM MEP engineer learning to build software for BIM: what I learn, where I get stuck, and how I solve it.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 20 Dec 2026 21:30:00 +0100</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 16:30:00 +0100</lastBuildDate>
+    <item>
+      <title>Week 5 ⋅ Unit tests</title>
+      <link>https://dannyevers.xyz/log/week-5/</link>
+      <guid isPermaLink="true">https://dannyevers.xyz/log/week-5/</guid>
+      <pubDate>Mon, 21 Dec 2026 16:30:00 +0100</pubDate>
+      <description>Week 5 of my learning log: unit tests in Harvard's CS50P. assert, pytest, raise, and testing edge cases.</description>
+    </item>
     <item>
       <title>Week 4 ⋅ Libraries</title>
       <link>https://dannyevers.xyz/log/week-4/</link>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 5 ⋅ Unit tests | Danny Evers</title>
+    <meta
+      name="description"
+      content="Week 5 of my learning log: unit tests in Harvard's CS50P."
+    />
+    <link rel="canonical" href="https://dannyevers.xyz/log/week-5/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Danny Evers" />
+    <meta property="og:title" content="Week 5 ⋅ Unit tests" />
+    <meta property="og:url" content="https://dannyevers.xyz/log/week-5/" />
+    <meta property="article:published_time" content="2026-12-21" />
+    <meta property="og:image" content="https://dannyevers.xyz/public/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Danny Evers · BIM &amp; automation: BIM MEP engineer, learning to build software for BIM."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Danny Evers · Learning log" href="/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/public/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/public/favicon-192x192.png" />
+    <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Danny Evers</a>
+      <span aria-hidden="true">/</span>
+      <a href="/#learning-log">Learning log</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Week 5</span>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <article>
+        <p class="eyebrow">Learning log · <time datetime="2026-12-21">21 December 2026</time></p>
+        <h1>Week 5 ⋅ Unit tests</h1>
+        <ul class="tags" aria-label="Tags">
+          <li>programming</li>
+          <li>cs50</li>
+          <li>python</li>
+          <li>learning-log</li>
+        </ul>
+
+        <p><code>assert</code>. <code>pytest</code>. <code>pytest.raises</code>. <code>raise</code>.</p>
+        <p>Until now I tested my programs by running them and typing things in. Week 5 was about writing code that tests my code, so I can check everything again with one command.</p>
+        <h2>What I learned</h2>
+        <ul>
+          <li><strong><code>assert</code></strong>: a simple way to say "this must be true". If it isn't, Python stops with an <code>AssertionError</code>.</li>
+          <li><strong>pytest</strong>: a tool that finds all functions starting with <code>test_</code> and runs them. Green means it works, red shows exactly which check failed.</li>
+          <li><strong>Testing edge cases</strong>: not only the normal input, but also zero, negative numbers, empty strings and other input that could break things.</li>
+          <li><strong><code>raise</code></strong>: a function can raise its own error when the input makes no sense, and <code>pytest.raises</code> checks that it really does.</li>
+          <li><strong>Write code that can be tested</strong>: put the logic in functions that return a value, instead of doing everything inside <code>main()</code> with <code>input()</code> and <code>print()</code>.</li>
+        </ul>
+        <h2>Making it my own</h2>
+        <p>A small function that rejects impossible mounting heights, and the tests that go with it:</p>
+        <pre><code class="language-python"># heights.py
+def check_height(height):
+    if height &lt; 0:
+        raise ValueError("Mounting height cannot be negative")
+    return height</code></pre>
+        <pre><code class="language-python"># test_heights.py
+import pytest
+from heights import check_height
+
+
+def test_valid_height():
+    assert check_height(1050) == 1050
+    assert check_height(0) == 0
+
+
+def test_negative_height():
+    with pytest.raises(ValueError):
+        check_height(-300)</code></pre>
+        <p>Running <code>pytest test_heights.py</code> checks both cases in a second.</p>
+
+
+        <h2>Lecture summary</h2>
+        <p>My own summary of <a href="https://cs50.harvard.edu/python/notes/5/" target="_blank">CS50P Lecture 5<span class="visually-hidden"> (opens in new tab)</span></a>, with my own examples.</p>
+        <h3>Why unit tests</h3>
+        <p>Until now I tested code by running it and checking the output myself, or by letting CS50's checker do it. In professional software, you write <em>code that tests your code</em>. A unit test checks one small piece, usually one function, with known inputs and expected outputs.</p>
+        <h3>Making a file importable</h3>
+        <p>To test functions from another file, you import them. But importing a file normally runs all of its code, including <code>main()</code>. This line prevents that: <code>main()</code> only runs when you start the file directly, not when it's imported:</p>
+        <pre><code class="language-python">def main():
+    power = int(input("Power in watts? "))
+    print(f"{circuit_load(power):.1f} A")
+
+
+def circuit_load(power, voltage=230):
+    return power / voltage
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+        <h3>assert</h3>
+        <p><code>assert</code> states that something must be true. If it isn't, Python raises an <code>AssertionError</code>:</p>
+        <pre><code class="language-python">from load import circuit_load
+
+
+def test_circuit_load():
+    assert circuit_load(2300) == 10
+    assert circuit_load(0) == 0</code></pre>
+        <p>Test with several values, including edge cases like zero or negative numbers, because a bug often only shows up in one specific case.</p>
+        <h3>pytest</h3>
+        <p>Writing <code>try</code>/<code>except</code> around every <code>assert</code> to get readable messages quickly gets messy. <code>pytest</code> (install with <code>pip install pytest</code>) does that work for you. You write plain <code>test_</code> functions and run:</p>
+        <pre><code>pytest test_load.py</code></pre>
+        <p>pytest shows which tests passed and which failed, and why. Splitting tests into several small functions has a big advantage: pytest runs all of them, even after one fails, so you see every problem at once:</p>
+        <pre><code class="language-python">def test_normal_loads():
+    assert circuit_load(2300) == 10
+    assert circuit_load(1150) == 5
+
+
+def test_zero():
+    assert circuit_load(0) == 0
+
+
+def test_other_voltage():
+    assert circuit_load(4000, voltage=400) == 10</code></pre>
+        <h3>Testing that errors happen</h3>
+        <p>Sometimes the right behaviour <em>is</em> an error. <code>pytest.raises</code> checks that a specific error is raised:</p>
+        <pre><code class="language-python">import pytest
+
+
+def test_text_input():
+    with pytest.raises(TypeError):
+        circuit_load("abc")</code></pre>
+        <h3>Return instead of print</h3>
+        <p>A function that only <em>prints</em> is hard to test, because it gives nothing back to compare. Let the function <em>return</em> the result and leave printing to <code>main()</code>. That small design choice makes code much easier to test:</p>
+        <pre><code class="language-python">def label(room, number):
+    return f"{number} {room}"
+
+
+def test_label():
+    assert label("Kitchen", "0.03") == "0.03 Kitchen"</code></pre>
+        <h3>A folder of tests</h3>
+        <p>For bigger projects, you put all tests in a <code>test</code> folder, add an empty <code>__init__.py</code> file so pytest recognises it, and run them all with one command: <code>pytest test</code>.</p>
+        <h3>In short</h3>
+        <p>Lecture 5 was about testing: unit tests, <code>assert</code>, <code>if __name__ == "__main__"</code>, running tests with <code>pytest</code>, splitting tests into small functions, testing for expected errors, and designing functions that return values so they can be tested.</p>
+        <p>For my Revit tool this is essential: I want to be sure the counting and checks are correct before anyone relies on the numbers.</p>
+
+        <h2>What was hard</h2>
+        <p>Refactoring my earlier code was hard for a moment: taking a program that worked and splitting it into functions that can be tested, without breaking it. But overall, this week went quite well.</p>
+        <blockquote>Following CS50's rules, I don't share my solutions to the assignments. The example above is my own.</blockquote>
+        <h2>What's next</h2>
+        <p>Week 6: file I/O. Reading and writing files, including CSV. That's exactly what I need for my final project.</p>
+
+        <hr />
+        <p><a href="/#learning-log">← All learning log entries</a></p>
+      </article>
+    </main>
+  </body>
+</html>
