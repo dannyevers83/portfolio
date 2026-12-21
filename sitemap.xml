@@ -2,23 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://dannyevers.xyz/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://dannyevers.xyz/log/week-0/</loc>
-    <lastmod>2026-12-14</lastmod>
-  </url>
-  <url>
-    <loc>https://dannyevers.xyz/log/week-1/</loc>
-    <lastmod>2026-12-14</lastmod>
-  </url>
-  <url>
-    <loc>https://dannyevers.xyz/log/week-2/</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://dannyevers.xyz/log/week-3/</loc>
+    <loc>https://dannyevers.xyz/log/week-1/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://dannyevers.xyz/log/week-2/</loc>
     <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://dannyevers.xyz/log/week-3/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://dannyevers.xyz/log/week-4/</loc>
