@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 6 ⋅ File I/O | Danny Evers</title>
+    <meta
+      name="description"
+      content="Week 6 of my learning log: file i/o in Harvard's CS50P."
+    />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://dannyevers.xyz/log/week-6/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Danny Evers" />
+    <meta property="og:title" content="Week 6 ⋅ File I/O" />
+    <meta property="og:url" content="https://dannyevers.xyz/log/week-6/" />
+    <meta property="article:published_time" content="2026-12-14" />
+    <meta property="og:image" content="https://dannyevers.xyz/public/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Danny Evers · BIM &amp; automation: BIM MEP engineer, learning to build software for BIM."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Danny Evers · Learning log" href="/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/public/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/public/favicon-192x192.png" />
+    <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Danny Evers</a>
+      <span aria-hidden="true">/</span>
+      <a href="/#learning-log">Learning log</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Week 6</span>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <article>
+        <p class="eyebrow">Learning log · <time datetime="2026-12-14">14 December 2026</time></p>
+        <h1>Week 6 ⋅ File I/O</h1>
+        <ul class="tags" aria-label="Tags">
+          <li>programming</li>
+          <li>cs50</li>
+          <li>python</li>
+          <li>learning-log</li>
+        </ul>
+
+        <p>Week 6 was about files: saving data so it still exists after the program stops, and reading it back in, including CSV.</p>
+
+        <h2>Lecture summary</h2>
+        <p>My own summary of <a href="https://cs50.harvard.edu/python/notes/6/" target="_blank">CS50P Lecture 6<span class="visually-hidden"> (opens in new tab)</span></a>, with my own examples.</p>
+        <h3>Why files</h3>
+        <p>Until now, everything lived in memory: once the program stopped, the data was gone. File I/O (input/output) lets a program read data from files and save results to files. For my Revit tool, this is the core: read an export, write a report.</p>
+        <h3>Collecting and sorting</h3>
+        <p>A small warm-up: <code>.append()</code> adds items to a list, and <code>sorted()</code> returns a sorted copy:</p>
+        <pre><code class="language-python">rooms = []
+
+for _ in range(3):
+    rooms.append(input("Room? "))
+
+for room in sorted(rooms):
+    print(room)</code></pre>
+        <h3>open, write and modes</h3>
+        <p><code>open()</code> opens a file. The mode decides what you can do:</p>
+        <ul>
+          <li><code>"r"</code>: read (the default)</li>
+          <li><code>"w"</code>: write, and <strong>overwrite</strong> whatever was there</li>
+          <li><code>"a"</code>: append to the end</li>
+        </ul>
+        <p>When writing lines, add <code>\n</code> yourself, or everything ends up on one line.</p>
+        <h3>with</h3>
+        <p>It's easy to forget <code>file.close()</code>. With <code>with</code>, Python closes the file automatically when the indented block ends:</p>
+        <pre><code class="language-python">with open("log.txt", "a") as file:
+    file.write("Check completed\n")</code></pre>
+        <h3>Reading line by line</h3>
+        <p>You can loop over a file directly. Each line still ends with a line break, which <code>.rstrip()</code> removes:</p>
+        <pre><code class="language-python">with open("rooms.txt") as file:
+    for line in file:
+        print(line.rstrip())</code></pre>
+        <h3>CSV</h3>
+        <p>CSV (comma-separated values) is a simple table format, and exactly what you get when you export a schedule from Revit. You <em>can</em> split each line on commas yourself, but that breaks as soon as a value contains a comma, like <code>"Kitchen, ground floor"</code>. Python's built-in <code>csv</code> module handles that properly.</p>
+        <p>Even better: give the file a header row and use <code>DictReader</code>, which turns every row into a dictionary. Then you refer to columns by name, not by position, so the code keeps working if the column order changes:</p>
+        <pre><code>type,room,height
+Socket,Kitchen,300
+Switch,Hallway,1050
+Socket,,</code></pre>
+        <pre><code class="language-python">import csv
+
+components = []
+
+with open("export.csv") as file:
+    for row in csv.DictReader(file):
+        components.append(row)
+
+for c in components:
+    if not c["height"]:
+        print(f"{c['type']} has no height")</code></pre>
+        <h3>Sorting by a key</h3>
+        <p>A list of dictionaries can't be sorted directly: Python doesn't know <em>what</em> to sort on. The <code>key</code> parameter tells it. For a one-off, a <strong>lambda</strong> (a small function without a name) is enough:</p>
+        <pre><code class="language-python">for c in sorted(components, key=lambda c: c["room"]):
+    print(c["room"], c["type"])</code></pre>
+        <h3>Writing CSV</h3>
+        <p><code>DictWriter</code> writes dictionaries as rows, with the column names you specify. That's how my tool will write its report:</p>
+        <pre><code class="language-python">import csv
+
+with open("report.csv", "w") as file:
+    writer = csv.DictWriter(file, fieldnames=["room", "count"])
+    writer.writeheader()
+    writer.writerow({"room": "Kitchen", "count": 4})</code></pre>
+        <h3>Binary files</h3>
+        <p>Not every file is text. Images, audio and video are <em>binary</em> files: ones and zeros. Libraries like Pillow (<code>PIL</code>) can open, edit and save images, for example combining several images into an animated GIF.</p>
+        <h3>In short</h3>
+        <p>Lecture 6 was about files: <code>open</code> and its modes, <code>with</code>, reading line by line, CSV with <code>csv.reader</code>, <code>DictReader</code> and <code>DictWriter</code>, sorting with <code>key</code> and <code>lambda</code>, and binary files with PIL.</p>
+        <p>This is the week where my Revit tool really starts: read a schedule export, find what's missing, and write a report.</p>
+
+        <h2>What was hard</h2>
+        <p>[Write a sentence or two here about what you found tricky this week.]</p>
+        <blockquote>Following CS50's rules, I don't share my solutions to the assignments. The examples above are my own.</blockquote>
+        <h2>What's next</h2>
+        <p>Week 7: regular expressions. Checking and cleaning up text with patterns.</p>
+
+        <hr />
+        <p><a href="/#learning-log">← All learning log entries</a></p>
+      </article>
+    </main>
+  </body>
+</html>
