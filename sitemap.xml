@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://dannyevers.xyz/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://dannyevers.xyz/log/week-0/</loc>
@@ -31,5 +31,9 @@
   <url>
     <loc>https://dannyevers.xyz/log/week-6/</loc>
     <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://dannyevers.xyz/projects/socket-counter/</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>

@@ -6,7 +6,14 @@
     <atom:link href="https://dannyevers.xyz/feed.xml" rel="self" type="application/rss+xml" />
     <description>A BIM MEP engineer learning to build software for BIM: what I learn, where I get stuck, and how I solve it.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 21:30:00 +0100</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 20:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Project ⋅ Socket counter</title>
+      <link>https://dannyevers.xyz/projects/socket-counter/</link>
+      <guid isPermaLink="true">https://dannyevers.xyz/projects/socket-counter/</guid>
+      <pubDate>Sat, 26 Dec 2026 20:00:00 +0100</pubDate>
+      <description>My first own tool: a Python script that counts sockets per room and finds missing data in a BIM export.</description>
+    </item>
     <item>
       <title>Week 6 ⋅ File I/O</title>
       <link>https://dannyevers.xyz/log/week-6/</link>
