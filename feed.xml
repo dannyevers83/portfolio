@@ -6,7 +6,14 @@
     <atom:link href="https://dannyevers.xyz/feed.xml" rel="self" type="application/rss+xml" />
     <description>A BIM MEP engineer learning to build software for BIM: what I learn, where I get stuck, and how I solve it.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 16:30:00 +0100</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 21:30:00 +0100</lastBuildDate>
+    <item>
+      <title>Week 6 ⋅ File I/O</title>
+      <link>https://dannyevers.xyz/log/week-6/</link>
+      <guid isPermaLink="true">https://dannyevers.xyz/log/week-6/</guid>
+      <pubDate>Fri, 25 Dec 2026 21:30:00 +0100</pubDate>
+      <description>Week 6 of my learning log: file I/O in Harvard's CS50P. open, with, CSV with DictReader, and images with Pillow.</description>
+    </item>
     <item>
       <title>Week 5 ⋅ Unit tests</title>
       <link>https://dannyevers.xyz/log/week-5/</link>
