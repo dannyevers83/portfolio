@@ -67,7 +67,7 @@
         <p>The script reads a socket export, like a schedule exported from Revit, and does two things:</p>
         <ul>
           <li><strong>Counts the sockets per room.</strong> Sockets without a room are counted under "No room".</li>
-          <li><strong>Finds sockets that need attention</strong>: no room, no mounting height, a height that isn't a number, or a negative height. Each problem shows the element ID, so I can find the socket in the model.</li>
+          <li><strong>Finds sockets that need attention</strong>: no room, no mounting height, a height that isn't a number, or a height of 0 or less. Each problem shows the element ID, so I can find the socket in the model.</li>
         </ul>
         <p>With my sample data (made up, and messy on purpose) the output looks like this:</p>
         <pre><code>0.01 Office: 3
@@ -77,11 +77,11 @@ No room: 2
 0.04 Kitchen: 4
 0.05 Hallway: 1
 
-problems:
+Problems:
 310250: no height
 310252: no room
 310255: height is not a number: 1050 mm
-310256: height is negative
+310256: height must be above 0: -50
 310257: no room
 310257: no height</code></pre>
 
@@ -91,6 +91,7 @@ problems:
           <li><strong>File I/O</strong> (week 6): <code>csv.DictReader</code> turns every row into a dictionary, so I can use column names like <code>room_number</code>.</li>
           <li><strong>Loops and dictionaries</strong> (week 2): counting per room with <code>counts.get(room, 0) + 1</code>.</li>
           <li><strong>Conditionals</strong> (week 1): checking for empty values.</li>
+          <li><strong>Functions</strong> (week 0): reading, counting and checking are each a function that returns a value, so they can be tested.</li>
           <li><strong>Exceptions</strong> (week 3): <code>try</code> and <code>except ValueError</code> to catch heights that aren't numbers, and <code>else</code> to check the ones that are.</li>
         </ul>
         <p>The height check is my favourite part:</p>
@@ -99,8 +100,19 @@ problems:
 except ValueError:
     problems.append(f"{element_id}: height is not a number: {text}")
 else:
-    if height &lt; 0:
-        problems.append(f"{element_id}: height is negative")</code></pre>
+    if height &lt;= 0:
+        problems.append(f"{element_id}: height must be above 0: {height}")</code></pre>
+        <p>Why <code>&lt;= 0</code> and not just <code>&lt; 0</code>? A socket at 0 mm is always a modelling error: floor boxes are a separate family in Revit. That's a rule you only know from working with the models.</p>
+
+        <h2>Tests</h2>
+        <p>Nine tests with <code>pytest</code> (week 5). Each kind of problem has its own test, with tiny sample data written right in the test:</p>
+        <pre><code class="language-python">def test_2_problems():
+    sockets = [
+        {"element_id": "1", "room_number": "", "elevation_mm": ""},
+    ]
+    assert find_problems(sockets) == ["1: no room", "1: no height"]</code></pre>
+        <p>The boundary gets its own tests too: a height of 0 must fail, a height of 1 must pass. Bugs like to hide right on that line.</p>
+        <p>When I changed the rule from "below 0" to "0 or below", one test turned red straight away. Not a bug, but exactly what a test is for: it noticed the behaviour had changed, and made me update the expected message on purpose.</p>
 
         <h2>What was hard</h2>
         <p>Counting per room got me stuck for a moment. I knew dictionaries from week 2, but putting it together myself was different. Breaking it into small steps helped.</p>
@@ -109,7 +121,6 @@ else:
         <h2>What's next</h2>
         <p>This is a first version. Next up:</p>
         <ul>
-          <li>Tests with <code>pytest</code> for the checks (week 5).</li>
           <li>The file name as a command-line argument (week 4).</li>
           <li>Writing the problems to a CSV file.</li>
           <li>Later: reading "1050 mm" as 1050 with regular expressions (week 7), and rules per room type, like a minimum number of sockets in a kitchen.</li>
