@@ -69,6 +69,8 @@
           <li><strong>Counts the sockets per room.</strong> Sockets without a room are counted under "No room".</li>
           <li><strong>Finds sockets that need attention</strong>: no room, no mounting height, a height that isn't a number, or a height of 0 or less. Each problem shows the element ID, so I can find the socket in the model.</li>
         </ul>
+        <p>You give it the file to check when you start it:</p>
+        <pre><code>python socket_counter.py sockets.csv</code></pre>
         <p>With my sample data (made up, and messy on purpose) the output looks like this:</p>
         <pre><code>0.01 Office: 3
 0.02 Toilet: 1
@@ -92,6 +94,7 @@ Problems:
           <li><strong>Loops and dictionaries</strong> (week 2): counting per room with <code>counts.get(room, 0) + 1</code>.</li>
           <li><strong>Conditionals</strong> (week 1): checking for empty values.</li>
           <li><strong>Functions</strong> (week 0): reading, counting and checking are each a function that returns a value, so they can be tested.</li>
+          <li><strong>Command-line arguments</strong> (week 4): <code>sys.argv</code> for the file name, and <code>sys.exit</code> to stop with a clear message when something is wrong.</li>
           <li><strong>Exceptions</strong> (week 3): <code>try</code> and <code>except ValueError</code> to catch heights that aren't numbers, and <code>else</code> to check the ones that are.</li>
         </ul>
         <p>The height check is my favourite part:</p>
@@ -114,6 +117,17 @@ else:
         <p>The boundary gets its own tests too: a height of 0 must fail, a height of 1 must pass. Bugs like to hide right on that line.</p>
         <p>When I changed the rule from "below 0" to "0 or below", one test turned red straight away. Not a bug, but exactly what a test is for: it noticed the behaviour had changed, and made me update the expected message on purpose.</p>
 
+        <h2>Clear error messages</h2>
+        <p>At first the file name was fixed in the code. Now you pass it on the command line, and the script checks it before doing anything else:</p>
+        <pre><code class="language-python">if len(sys.argv) == 2:
+    try:
+        sockets = read_sockets(sys.argv[1])
+    except FileNotFoundError:
+        sys.exit(f"File not found: {sys.argv[1]}")
+else:
+    sys.exit("Usage: python socket_counter.py FILE.csv")</code></pre>
+        <p>Without this, a colleague who forgets the file name gets a red <code>IndexError</code>, and a typo in the name gives a <code>FileNotFoundError</code>. Now they get one line that tells them what to do. <code>sys.exit</code> with a message also ends the program with exit code 1, so other scripts can tell that something went wrong.</p>
+
         <h2>What was hard</h2>
         <p>Counting per room got me stuck for a moment. I knew dictionaries from week 2, but putting it together myself was different. Breaking it into small steps helped.</p>
         <p>I also had to realise that an empty cell in a CSV is an empty string, not <code>None</code>, and that "1050 mm" is text, not a number. To me it's obviously 1050 millimetres; to Python it's just characters.</p>
@@ -121,7 +135,6 @@ else:
         <h2>What's next</h2>
         <p>This is a first version. Next up:</p>
         <ul>
-          <li>The file name as a command-line argument (week 4).</li>
           <li>Writing the problems to a CSV file.</li>
           <li>Later: reading "1050 mm" as 1050 with regular expressions (week 7), and rules per room type, like a minimum number of sockets in a kitchen.</li>
         </ul>
